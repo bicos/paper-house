@@ -144,6 +144,21 @@ export const christmasRoom = {
     tree: [1.08, F + 0.9, -0.35],
     room: [0, F + 1.9, 0.2],
   },
+  // 직접 조립할 때 먼저 끼워져 있어야 하는 부품 (적지 않으면 바닥만 있으면 됨)
+  needs: {
+    'wall-back': ['floor'], 'wall-left': ['floor'],
+    night: ['wall-left'], window: ['wall-left'], 'wainscot-left': ['wall-left'],
+    'wainscot-back': ['wall-back'], frame: ['wall-back'], wreath: ['wall-back'], 'wall-lights': ['wall-back'],
+    cushion: ['bench'], 'pillow-red': ['cushion'], 'pillow-check': ['cushion'],
+    'shelf-boards': ['shelf-frame'], 'shelf-drawer': ['shelf-frame'], garland: ['shelf-frame'],
+    'books-1': ['shelf-boards'], 'books-2': ['shelf-boards'], 'snow-globe': ['shelf-boards'],
+    'chair-legs': ['rug'], 'chair-seat': ['chair-legs'], 'chair-back': ['chair-seat'], 'chair-arms': ['chair-seat'],
+    'chair-pillow': ['chair-back'], blanket: ['chair-arms'],
+    'side-table': ['rug'], mug: ['side-table'],
+    'tree-trunk': ['tree-crate'], 'tree-1': ['tree-trunk'], 'tree-2': ['tree-1'], 'tree-3': ['tree-2'],
+    'tree-ornaments': ['tree-3'], 'tree-lights': ['tree-3'], 'tree-star': ['tree-3'],
+    'gift-1': ['tree-crate'], 'gift-2': ['tree-crate'], 'gift-3': ['tree-crate'],
+  },
   snow: { x: [-1.62, -1.565], y: [F + 0.62, F + 1.85], z: [-0.55, 0.55] },
   parts: [
     // 큰 판재: 키트 판 한쪽에 쌓여 있다가 제일 먼저 자리 잡음

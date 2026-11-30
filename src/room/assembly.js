@@ -98,11 +98,21 @@ export class KitAssembly {
       }
 
       this.group.add(obj);
+      obj.traverse((o) => { o.userData.partIndex = this.parts.length; });
       this.parts.push({
+        localCenter: box.getCenter(new THREE.Vector3()),
         p, obj, endPos, endQuat,
         layQuat: best.q, layBox: best.rb, laySize: best.size,
         start: clock, duration: p.duration ?? (p.stack ? 1.25 : 1.0),
       });
+    }
+
+    // 선행 부품
+    const byId = new Map(this.parts.map((x) => [x.p.id, x]));
+    for (const part of this.parts) {
+      const ids = kit.needs?.[part.p.id] ?? (part.p.id === 'floor' ? [] : ['floor']);
+      part.needs = ids.map((id) => byId.get(id)).filter(Boolean);
+      part.placed = false;
     }
 
     this.lastEnd = Math.max(...this.parts.map((x) => x.start + x.duration));
@@ -190,6 +200,22 @@ export class KitAssembly {
       obj.quaternion.slerpQuaternions(part.layQuat, part.endQuat, e);
     }
   }
+
+  // ── 직접 조립용 ───────────────────────────────────────────
+  resetManual() {
+    for (const part of this.parts) {
+      part.placed = false;
+      part.obj.position.copy(part.startPos);
+      part.obj.quaternion.copy(part.layQuat);
+    }
+  }
+  isReady(part) { return !part.placed && part.needs.every((n) => n.placed); }
+  missing(part) { return part.needs.filter((n) => !n.placed); }
+  get placedCount() { return this.parts.filter((x) => x.placed).length; }
+  /** 완성 위치에서 부품의 눈에 보이는 중심 */
+  endCenter(part) { return part.localCenter.clone().applyQuaternion(part.endQuat).add(part.endPos); }
+  /** 중심이 c에 오도록 하는 위치 (자세 q일 때) */
+  posForCenter(part, c, q) { return c.clone().sub(part.localCenter.clone().applyQuaternion(q)); }
 
   /** 0~1: 모든 부품이 끼워진 뒤 불이 켜지는 정도 */
   glow(time = this.time) {

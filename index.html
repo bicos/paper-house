@@ -16,26 +16,40 @@
     <header class="label">
       <p class="eyebrow" id="net-name">KIT-01</p>
       <h1>크리스마스 작은 방</h1>
-      <p class="now" id="now" aria-live="polite">키트 판에서 부품을 떼어 내는 중</p>
-      <p class="hint">드래그해서 돌리기 · 휠/핀치로 확대 · <a href="./cube.html">NET-01 정육면체 보기</a></p>
+      <p class="now" id="now" aria-live="polite">통통 튀는 부품을 끌어서 방 안 자리에 놓아 보세요</p>
+      <p class="hint">빈 곳을 드래그하면 돌리기 · 휠/핀치로 확대 · <a href="./cube.html">NET-01 정육면체 보기</a></p>
     </header>
 
     <section class="bar" aria-label="조립 컨트롤">
-      <button id="toggle" class="primary" type="button" aria-pressed="false">조립</button>
-      <button id="replay" type="button">처음부터</button>
-      <label class="scrub">
-        <span class="sr">조립 진행도</span>
-        <input id="scrub" type="range" min="0" max="1000" value="0">
-        <output id="readout">0%</output>
-      </label>
-      <label class="field">
-        <span>속도</span>
-        <select id="speed">
-          <option value="0.5">0.5×</option>
-          <option value="1" selected>1×</option>
-          <option value="2">2×</option>
-        </select>
-      </label>
+      <div class="seg" role="group" aria-label="모드">
+        <button id="mode-manual" type="button" aria-pressed="true">직접 조립</button>
+        <button id="mode-auto" type="button" aria-pressed="false">자동 재생</button>
+      </div>
+
+      <div id="manual-ctrls" class="group">
+        <output id="count" class="count">0 / 0</output>
+        <button id="hint" type="button">힌트</button>
+        <button id="reset" type="button">처음부터</button>
+      </div>
+
+      <div id="auto-ctrls" class="group" hidden>
+        <button id="toggle" class="primary" type="button">분해</button>
+        <button id="replay" type="button">처음부터</button>
+        <label class="scrub">
+          <span class="sr">조립 진행도</span>
+          <input id="scrub" type="range" min="0" max="1000" value="0">
+          <output id="readout">0%</output>
+        </label>
+        <label class="field">
+          <span>속도</span>
+          <select id="speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+      </div>
+
       <label class="field check">
         <input id="spin" type="checkbox">
         <span>자동 회전</span>
