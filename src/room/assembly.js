@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const DEG = Math.PI / 180;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -11,6 +12,15 @@ const settle = (k) => {
 
 function makeGeometry(s) {
   if (s.box) return new THREE.BoxGeometry(...s.box);
+  // 둥근 모서리 상자: [x, y, z, 모서리 반지름]
+  if (s.rbox) {
+    const [x, y, z, rad] = s.rbox;
+    return new RoundedBoxGeometry(x, y, z, 4, Math.min(rad, Math.min(x, y, z) / 2 - 1e-4));
+  }
+  // 캡슐(말린 쿠션, 팔걸이): [반지름, 가운데 길이]  — 기본은 y축 방향
+  if (s.capsule) return new THREE.CapsuleGeometry(s.capsule[0], s.capsule[1], 6, 20);
+  // 회전체(선반에서 깎은 모양): [[반지름, 높이], ...]
+  if (s.lathe) return new THREE.LatheGeometry(s.lathe.map(([r, y]) => new THREE.Vector2(r, y)), 32);
   if (s.cyl) return new THREE.CylinderGeometry(s.cyl[0], s.cyl[1], s.cyl[2], 28);
   if (s.cone) return new THREE.ConeGeometry(s.cone[0], s.cone[1], 28);
   if (s.sphere) return new THREE.SphereGeometry(s.sphere, 16, 12);

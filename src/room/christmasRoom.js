@@ -33,7 +33,7 @@ function bookRow(x0, x1, y, depth, colors) {
     const h = 0.2 + r() * 0.12;
     if (x + t > x1) break;
     const lean = x + t > x1 - 0.06 ? -8 : 0;
-    out.push(g({ box: [t, h, depth] }, [x + t / 2, y + h / 2, 0], colors[Math.floor(r() * colors.length)], [0, 0, lean]));
+    out.push(g({ rbox: [t, h, depth, 0.005] }, [x + t / 2, y + h / 2, 0], colors[Math.floor(r() * colors.length)], [0, 0, lean]));
     x += t + 0.004;
   }
   return out;
@@ -111,11 +111,12 @@ function wallLights() {
 function gift([x, y, z], body, ribbon) {
   const [w, h, d] = [x, y, z];
   return [
-    g({ box: [w, h, d] }, [0, h / 2, 0], body),
-    g({ box: [w + 0.006, h + 0.006, 0.03] }, [0, h / 2, 0], ribbon),
-    g({ box: [0.03, h + 0.006, d + 0.006] }, [0, h / 2, 0], ribbon),
-    g({ box: [0.07, 0.045, 0.018] }, [-0.028, h + 0.02, 0], ribbon, [0, 30, 28]),
-    g({ box: [0.07, 0.045, 0.018] }, [0.028, h + 0.02, 0], ribbon, [0, -30, -28]),
+    g({ rbox: [w, h, d, 0.014] }, [0, h / 2, 0], body),
+    g({ rbox: [w + 0.006, h + 0.006, 0.03, 0.006] }, [0, h / 2, 0], ribbon),
+    g({ rbox: [0.03, h + 0.006, d + 0.006, 0.006] }, [0, h / 2, 0], ribbon),
+    g({ torus: [0.026, 0.009] }, [-0.024, h + 0.024, 0], ribbon, [0, 20, 35]),
+    g({ torus: [0.026, 0.009] }, [0.024, h + 0.024, 0], ribbon, [0, -20, -35]),
+    g({ sphere: 0.014 }, [0, h + 0.01, 0], ribbon),
   ];
 }
 
@@ -152,8 +153,8 @@ export const christmasRoom = {
     cushion: ['bench'], 'pillow-red': ['cushion'], 'pillow-check': ['cushion'],
     'shelf-boards': ['shelf-frame'], 'shelf-drawer': ['shelf-frame'], garland: ['shelf-frame'],
     'books-1': ['shelf-boards'], 'books-2': ['shelf-boards'], 'snow-globe': ['shelf-boards'],
-    'chair-legs': ['rug'], 'chair-seat': ['chair-legs'], 'chair-back': ['chair-seat'], 'chair-arms': ['chair-seat'],
-    'chair-pillow': ['chair-back'], blanket: ['chair-arms'],
+    'chair-legs': ['rug'], 'chair-base': ['chair-legs'], 'chair-arms': ['chair-base'], 'chair-seat': ['chair-base'],
+    'chair-pillow': ['chair-seat'], blanket: ['chair-arms'],
     'side-table': ['rug'], mug: ['side-table'],
     'tree-trunk': ['tree-crate'], 'tree-1': ['tree-trunk'], 'tree-2': ['tree-1'], 'tree-3': ['tree-2'],
     'tree-ornaments': ['tree-3'], 'tree-lights': ['tree-3'], 'tree-star': ['tree-3'],
@@ -205,16 +206,16 @@ export const christmasRoom = {
     {
       id: 'bench', label: '창가 벤치', gap: 0.35, pos: [-1.225, F, 0],
       children: [
-        g({ box: [0.55, 0.42, 1.5] }, [0, 0.21, 0], 'white'),
-        g({ box: [0.01, 0.27, 0.66] }, [0.28, 0.2, -0.36], 'whiteWarm'),
-        g({ box: [0.01, 0.27, 0.66] }, [0.28, 0.2, 0.36], 'whiteWarm'),
+        g({ rbox: [0.55, 0.42, 1.5, 0.02] }, [0, 0.21, 0], 'white'),
+        g({ rbox: [0.014, 0.27, 0.66, 0.006] }, [0.278, 0.2, -0.36], 'whiteWarm'),
+        g({ rbox: [0.014, 0.27, 0.66, 0.006] }, [0.278, 0.2, 0.36], 'whiteWarm'),
         g({ sphere: 0.018 }, [0.29, 0.29, -0.36], 'gold'),
         g({ sphere: 0.018 }, [0.29, 0.29, 0.36], 'gold'),
       ],
     },
-    { id: 'cushion', label: '방석', gap: 0.25, geo: g({ box: [0.5, 0.09, 1.44] }, [0, 0, 0], 'cream'), pos: [-1.235, F + 0.465, 0] },
-    { id: 'pillow-red', label: '빨간 쿠션', gap: 0.2, geo: g({ box: [0.13, 0.34, 0.34] }, [0, 0, 0], 'velvet'), pos: [-1.405, F + 0.68, -0.5], rot: [0, 6, -14] },
-    { id: 'pillow-check', label: '체크 쿠션', gap: 0.2, geo: g({ box: [0.12, 0.3, 0.3] }, [0, 0, 0], 'check'), pos: [-1.41, F + 0.66, 0.42], rot: [0, -10, -12] },
+    { id: 'cushion', label: '방석', gap: 0.25, geo: g({ rbox: [0.5, 0.1, 1.44, 0.045] }, [0, 0, 0], 'cream'), pos: [-1.235, F + 0.465, 0] },
+    { id: 'pillow-red', label: '빨간 쿠션', gap: 0.2, geo: g({ rbox: [0.14, 0.34, 0.34, 0.065] }, [0, 0, 0], 'velvet'), pos: [-1.405, F + 0.68, -0.5], rot: [0, 6, -14] },
+    { id: 'pillow-check', label: '체크 쿠션', gap: 0.2, geo: g({ rbox: [0.13, 0.3, 0.3, 0.06] }, [0, 0, 0], 'check'), pos: [-1.41, F + 0.66, 0.42], rot: [0, -10, -12] },
 
     // 책장
     {
@@ -228,13 +229,13 @@ export const christmasRoom = {
     },
     {
       id: 'shelf-boards', label: '책장 선반', frame: 'shelf', gap: 0.3,
-      children: [0.48, 0.9, 1.32].map((y) => g({ box: [0.62, 0.025, 0.28] }, [0, y, 0], 'oak')),
+      children: [0.48, 0.9, 1.32].map((y) => g({ rbox: [0.62, 0.026, 0.28, 0.008] }, [0, y, 0], 'oak')),
     },
     {
       id: 'shelf-drawer', label: '서랍', frame: 'shelf', gap: 0.25,
       children: [
         g({ box: [0.62, 0.38, 0.02] }, [0, 0.25, 0.14], 'white'),
-        g({ box: [0.1, 0.02, 0.02] }, [0, 0.3, 0.16], 'gold'),
+        g({ capsule: [0.01, 0.07] }, [0, 0.3, 0.16], 'gold', [0, 0, 90]),
       ],
     },
     { id: 'books-1', label: '책 한 줄', frame: 'shelf', gap: 0.22, pos: [0, 0, -0.02], children: bookRow(-0.3, 0.12, 0.9125, 0.2, BOOKS) },
@@ -278,37 +279,56 @@ export const christmasRoom = {
     { id: 'rug', label: '러그', gap: 0.3, geo: g({ box: [1.5, 0.012, 1.05] }, [0, 0, 0], 'rug'), pos: [0.12, F + 0.006, 0.32] },
     {
       id: 'chair-legs', label: '의자 다리', frame: 'chair', gap: 0.3,
-      children: [-1, 1].flatMap((sx) => [-1, 1].map((sz) => g({ box: [0.045, 0.18, 0.045] }, [sx * 0.25, 0.09, sz * 0.21], 'oakDark'))),
+      children: [-1, 1].flatMap((sx) => [-1, 1].map((sz) =>
+        g({ cyl: [0.022, 0.013, 0.2] }, [sx * 0.24, 0.1, sz * 0.2], 'oakDark', [sz * 9, 0, -sx * 9]))),
     },
-    { id: 'chair-seat', label: '의자 좌석', frame: 'chair', gap: 0.22, geo: g({ box: [0.62, 0.17, 0.56] }, [0, 0.265, 0.01], 'velvet') },
-    { id: 'chair-back', label: '의자 등받이', frame: 'chair', gap: 0.22, geo: g({ box: [0.62, 0.5, 0.14] }, [0, 0.6, -0.23], 'velvet'), rot: [-6, 0, 0] },
+    {
+      id: 'chair-base', label: '의자 몸통', frame: 'chair', gap: 0.22,
+      children: [
+        g({ rbox: [0.64, 0.14, 0.56, 0.05] }, [0, 0.25, 0], 'velvet'),
+        g({ rbox: [0.66, 0.5, 0.17, 0.08] }, [0, 0.52, -0.21], 'velvet', [-6, 0, 0]),
+        g({ capsule: [0.085, 0.5] }, [0, 0.78, -0.24], 'velvet', [0, 0, 90]),
+      ],
+    },
     {
       id: 'chair-arms', label: '의자 팔걸이', frame: 'chair', gap: 0.22,
-      children: [-1, 1].map((sx) => g({ box: [0.1, 0.24, 0.56] }, [sx * 0.31, 0.44, 0.01], 'velvet')),
+      children: [-1, 1].flatMap((sx) => [
+        g({ rbox: [0.12, 0.22, 0.52, 0.05] }, [sx * 0.31, 0.4, 0.02], 'velvet'),
+        g({ capsule: [0.075, 0.42] }, [sx * 0.33, 0.52, 0.03], 'velvet', [90, 0, 0]),
+      ]),
     },
-    { id: 'chair-pillow', label: '작은 쿠션', frame: 'chair', gap: 0.2, geo: g({ box: [0.3, 0.26, 0.08] }, [0, 0.5, -0.11], 'cream'), rot: [-14, 0, 0] },
-    { id: 'blanket', label: '담요', frame: 'chair', gap: 0.2, geo: g({ box: [0.2, 0.012, 0.5] }, [0.31, 0.565, 0.0], 'check'), rot: [0, 0, 0] },
+    { id: 'chair-seat', label: '의자 방석', frame: 'chair', gap: 0.22, geo: g({ rbox: [0.5, 0.12, 0.46, 0.055] }, [0, 0.36, 0.04], 'velvetLight') },
+    { id: 'chair-pillow', label: '작은 쿠션', frame: 'chair', gap: 0.2, geo: g({ rbox: [0.3, 0.26, 0.11, 0.05] }, [0, 0.56, -0.045], 'cream'), rot: [-14, 0, 0] },
+    {
+      id: 'blanket', label: '담요', frame: 'chair', gap: 0.2,
+      children: [
+        g({ rbox: [0.2, 0.016, 0.42, 0.006] }, [0.33, 0.605, 0.03], 'check'),
+        g({ rbox: [0.016, 0.24, 0.42, 0.006] }, [0.43, 0.49, 0.03], 'check', [0, 0, -8]),
+      ],
+    },
 
     // 사이드 테이블 + 머그
     {
       id: 'side-table', label: '사이드 테이블', gap: 0.28, pos: [0.62, F, 0.72],
       children: [
-        g({ cyl: [0.12, 0.13, 0.02] }, [0, 0.01, 0], 'oakDark'),
-        g({ cyl: [0.022, 0.022, 0.42] }, [0, 0.23, 0], 'oakDark'),
-        g({ cyl: [0.19, 0.19, 0.03] }, [0, 0.455, 0], 'oak'),
+        g({ lathe: [[0, 0], [0.13, 0], [0.135, 0.008], [0.12, 0.022], [0.03, 0.03], [0, 0.03]] }, [0, 0, 0], 'oakDark'),
+        g({ lathe: [[0.022, 0], [0.03, 0.06], [0.02, 0.14], [0.016, 0.3], [0.024, 0.38], [0.03, 0.42]] }, [0, 0.02, 0], 'oakDark'),
+        g({ lathe: [[0, 0], [0.17, 0], [0.19, 0.012], [0.192, 0.022], [0.18, 0.03], [0, 0.03]] }, [0, 0.44, 0], 'oak'),
       ],
     },
     {
       id: 'mug', label: '코코아', gap: 0.2, pos: [0.6, F + 0.47, 0.7],
       children: [
-        g({ cyl: [0.04, 0.036, 0.09] }, [0, 0.045, 0], 'velvet'),
-        g({ cyl: [0.035, 0.035, 0.004] }, [0, 0.085, 0], 'cocoa'),
-        g({ torus: [0.025, 0.008] }, [0.045, 0.045, 0], 'velvet'),
+        g({ lathe: [[0, 0], [0.032, 0], [0.036, 0.006], [0.04, 0.05], [0.042, 0.09], [0.038, 0.09], [0.035, 0.012], [0, 0.012]] }, [0, 0, 0], 'velvet'),
+        g({ cyl: [0.036, 0.036, 0.004] }, [0, 0.078, 0], 'cocoa'),
+        g({ sphere: 0.012 }, [0.012, 0.085, 0.006], 'cream'),
+        g({ sphere: 0.01 }, [-0.008, 0.085, -0.01], 'cream'),
+        g({ torus: [0.022, 0.007] }, [0.046, 0.048, 0], 'velvet'),
       ],
     },
 
     // 트리
-    { id: 'tree-crate', label: '트리 화분', frame: 'tree', gap: 0.35, geo: g({ box: [0.36, 0.24, 0.36] }, [0, 0.12, 0], 'oak') },
+    { id: 'tree-crate', label: '트리 화분', frame: 'tree', gap: 0.35, geo: g({ lathe: [[0, 0], [0.13, 0], [0.15, 0.02], [0.18, 0.2], [0.195, 0.21], [0.2, 0.24], [0.17, 0.24], [0.16, 0.22], [0, 0.22]] }, [0, 0, 0], 'oak') },
     { id: 'tree-trunk', label: '트리 기둥', frame: 'tree', gap: 0.22, geo: g({ cyl: [0.045, 0.05, 0.22] }, [0, 0.33, 0], 'oakDark') },
     ...CONES.map((c, i) => ({
       id: `tree-${i + 1}`, label: `트리 ${i + 1}단`, frame: 'tree', gap: 0.25,

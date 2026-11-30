@@ -80,6 +80,7 @@ const materials = {
   oakDark: std({ color: '#7a5434', roughness: 0.7 }),
   cream: std({ color: '#efe6d3', roughness: 0.95 }),
   velvet: std({ color: '#a8302c', roughness: 0.85 }),
+  velvetLight: std({ color: '#b73a33', roughness: 0.9 }),
   check: std({ map: checkTexture(), roughness: 0.95 }),
   glass: new THREE.MeshPhysicalMaterial({ color: '#dfefff', roughness: 0.05, transmission: 0, transparent: true, opacity: 0.18 }),
   night: new THREE.MeshBasicMaterial({ map: nightTexture() }),
