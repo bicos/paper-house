@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>종이 정육면체</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main class="app">
+    <div id="stage" class="stage" aria-label="종이 정육면체가 접히는 3D 장면. 드래그해서 돌려 볼 수 있습니다."></div>
+
+    <header class="label">
+      <p class="eyebrow" id="net-name">NET-01 · 정육면체</p>
+      <h1>종이 정육면체</h1>
+      <p class="hint">드래그해서 돌리기 · 휠/핀치로 확대 · <a href="./index.html">KIT-01 크리스마스 방 보기</a></p>
+    </header>
+
+    <section class="bar" aria-label="접기 컨트롤">
+      <button id="toggle" class="primary" type="button" aria-pressed="false">접기</button>
+      <button id="replay" type="button">처음부터</button>
+      <label class="scrub">
+        <span class="sr">접힌 정도</span>
+        <input id="scrub" type="range" min="0" max="1000" value="0">
+        <output id="readout">0%</output>
+      </label>
+      <label class="field">
+        <span>속도</span>
+        <select id="speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+      </label>
+      <label class="field check">
+        <input id="spin" type="checkbox">
+        <span>자동 회전</span>
+      </label>
+    </section>
+  </main>
+  <script type="module" src="./src/cube/main.js"></script>
+</body>
+</html>

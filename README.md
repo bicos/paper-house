@@ -1,4 +1,24 @@
-# 종이 정육면체 (1단계)
+# paper-house
+
+부품 판에서 조각을 떼어 미니어처 방을 조립하는 three.js 사이트입니다.
+
+- `index.html` · **KIT-01 크리스마스 작은 방**: 합판 위 부품 41개가 날아가 끼워지고, 다 조립되면 트리와 전구가 켜지고 창밖에 눈이 내립니다.
+- `cube.html` · **NET-01 정육면체**: 전개도가 힌지를 따라 접히는 첫 실험.
+
+## 조립 키트 구조 (`src/room/`)
+
+| 파일 | 하는 일 |
+|---|---|
+| `christmasRoom.js` | 부품 데이터. 도형, 완성 위치/회전, 묶음 좌표계(frame), 출발 간격(gap) |
+| `assembly.js` | 부품마다 키트 판 위에 가장 납작하게 눕는 자세를 골라 배치하고, 시각 t에 따라 포물선 궤적으로 제자리에 끼움 |
+| `textures.js` | 마루, 합판, 러그, 체크 무늬, 액자 그림, 밤하늘을 캔버스로 그림 |
+| `main.js` | 조명, 완성 연출(어두워짐, 전구 반짝임, 블룸, 눈), 자동 카메라, 컨트롤 |
+
+새 방을 만들려면 `christmasRoom.js`를 복사해 부품 목록만 바꾸면 됩니다. 콘솔에서 `kit.model.setTime(8)`로 특정 순간을 볼 수 있어요.
+
+---
+
+# NET-01 정육면체
 
 평평한 전개도가 접히면서 정육면체가 세워지는 three.js 데모입니다.
 
@@ -12,10 +32,10 @@ npm run build    # dist/ 에 정적 파일 생성 (GitHub Pages, Vercel 등에 �
 
 | 파일 | 하는 일 |
 |---|---|
-| `src/nets.js` | 전개도 데이터. 패널, 붙는 변, 접는 각도, 접는 타이밍 |
-| `src/foldable.js` | 데이터를 힌지 계층(pivot → frame → 자식 pivot)으로 바꾸고, 시각 t에 맞춰 각도 설정 |
-| `src/paperTextures.js` | 캔버스로 그린 종이 결, 커팅 매트 텍스처 |
-| `src/main.js` | 씬, 조명, 그림자, 카메라, 재생 컨트롤 |
+| `src/cube/nets.js` | 전개도 데이터. 패널, 붙는 변, 접는 각도, 접는 타이밍 |
+| `src/cube/foldable.js` | 데이터를 힌지 계층(pivot → frame → 자식 pivot)으로 바꾸고, 시각 t에 맞춰 각도 설정 |
+| `src/cube/paperTextures.js` | 캔버스로 그린 종이 결, 커팅 매트 텍스처 |
+| `src/cube/main.js` | 씬, 조명, 그림자, 카메라, 재생 컨트롤 |
 
 ## 힌지 계층
 
@@ -25,7 +45,7 @@ npm run build    # dist/ 에 정적 파일 생성 (GitHub Pages, Vercel 등에 �
 
 ## 새 전개도 추가하기
 
-`nets.js`에 같은 형식으로 패널 목록을 쓰면 됩니다. 부모가 항상 자식보다 먼저 나와야 합니다.
+`src/cube/nets.js`에 같은 형식으로 패널 목록을 쓰면 됩니다. 부모가 항상 자식보다 먼저 나와야 합니다.
 
 ```js
 { id: 'roof-l', parent: 'wall-front', edge: 'N', w: 1, h: 0.8, angle: 135, start: 2.0, duration: 0.8 }
