@@ -30,8 +30,8 @@ camera.position.set(5.6, 5.4, 8.4);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 0.75, 1.2);
 controls.enableDamping = true;
-controls.minDistance = 2;
-controls.maxDistance = 18;
+controls.minDistance = 1.1;
+controls.maxDistance = 30;
 controls.maxPolarAngle = Math.PI * 0.48;
 controls.autoRotateSpeed = 0.5;
 
@@ -403,6 +403,49 @@ function dropHold(cancel = false) {
 const endDrag = (e) => { if (hold && e.pointerId === hold.pointerId) dropHold(e.type === 'pointercancel'); };
 canvas.addEventListener('pointerup', endDrag);
 canvas.addEventListener('pointercancel', endDrag);
+
+// ── 확대/축소 ────────────────────────────────────────────────
+// OrbitControls 기본 휠 확대는 휠 값을 100×픽셀배율로 나눠서, 맥 트랙패드(작은 값이 여러 번)와
+// 레티나 화면에서는 거의 움직이지 않습니다. 그래서 휠/핀치는 직접 처리하고, 커서 쪽으로 다가가게 합니다.
+const zoomPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.6);
+function zoomBy(factor, clientX, clientY) {
+  autoCam.on = false;
+  const offset = camera.position.clone().sub(controls.target);
+  const dist = offset.length();
+  const next = THREE.MathUtils.clamp(dist * factor, controls.minDistance, controls.maxDistance);
+  const applied = next / dist;
+  // 커서 아래 지점 쪽으로 목표를 살짝 옮겨서 "보는 곳으로" 확대
+  if (clientX != null) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+    raycaster.setFromCamera(ndc, camera);
+    const hit = raycaster.ray.intersectPlane(zoomPlane, new THREE.Vector3());
+    if (hit) {
+      const shift = hit.sub(controls.target).multiplyScalar(1 - applied);
+      controls.target.add(shift);
+      camera.position.add(shift);
+    }
+  }
+  camera.position.copy(controls.target).addScaledVector(offset.normalize(), next);
+}
+stage.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  e.stopPropagation(); // OrbitControls의 약한 기본 확대 대신
+  let dy = e.deltaY;
+  if (e.deltaMode === 1) dy *= 16; // 줄 단위 휠
+  // 트랙패드 핀치(ctrlKey)는 값이 작아서 더 민감하게
+  const k = e.ctrlKey ? 0.012 : 0.0022;
+  zoomBy(Math.exp(THREE.MathUtils.clamp(dy, -120, 120) * k), e.clientX, e.clientY);
+}, { capture: true, passive: false });
+// 사파리 트랙패드 핀치
+let gestureScale = 1;
+stage.addEventListener('gesturestart', (e) => { e.preventDefault(); gestureScale = 1; });
+stage.addEventListener('gesturechange', (e) => {
+  e.preventDefault();
+  zoomBy(gestureScale / e.scale, e.clientX, e.clientY);
+  gestureScale = e.scale;
+});
+stage.addEventListener('gestureend', (e) => e.preventDefault());
 
 // ── 루프 ─────────────────────────────────────────────────────
 function resize() {
