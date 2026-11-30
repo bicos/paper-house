@@ -1,0 +1,43 @@
+# 종이 정육면체 (1단계)
+
+평평한 전개도가 접히면서 정육면체가 세워지는 three.js 데모입니다.
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # dist/ 에 정적 파일 생성 (GitHub Pages, Vercel 등에 그대로 올리면 됨)
+```
+
+## 구조
+
+| 파일 | 하는 일 |
+|---|---|
+| `src/nets.js` | 전개도 데이터. 패널, 붙는 변, 접는 각도, 접는 타이밍 |
+| `src/foldable.js` | 데이터를 힌지 계층(pivot → frame → 자식 pivot)으로 바꾸고, 시각 t에 맞춰 각도 설정 |
+| `src/paperTextures.js` | 캔버스로 그린 종이 결, 커팅 매트 텍스처 |
+| `src/main.js` | 씬, 조명, 그림자, 카메라, 재생 컨트롤 |
+
+## 힌지 계층
+
+패널마다 `pivot`(부모 변 위의 회전축)과 `frame`(패널 중심 좌표계)을 둡니다.
+자식 패널의 pivot은 부모의 frame에 붙기 때문에, 부모가 접히면 자식이 함께 따라옵니다.
+예를 들어 뚜껑(`top`)은 뒷면(`back`)에 붙어 있어서 뒷면이 서면 같이 올라가고, 그다음 자기 각도만큼 덮입니다.
+
+## 새 전개도 추가하기
+
+`nets.js`에 같은 형식으로 패널 목록을 쓰면 됩니다. 부모가 항상 자식보다 먼저 나와야 합니다.
+
+```js
+{ id: 'roof-l', parent: 'wall-front', edge: 'N', w: 1, h: 0.8, angle: 135, start: 2.0, duration: 0.8 }
+```
+
+- `angle` 양수는 종이 안쪽 면 쪽으로 접힙니다.
+- `shape: 'tab'`은 사다리꼴 풀칠 날개입니다.
+- 다음 단계(집)에서는 박공용 삼각형 `shape`를 추가할 예정입니다.
+
+콘솔에서 `paper.model.setTime(1.2)`처럼 특정 시각의 모양을 바로 볼 수 있습니다.
+
+## 배포
+
+`main`에 push하면 GitHub Actions가 빌드해서 GitHub Pages에 올립니다 (`.github/workflows/deploy.yml`).
+처음 한 번은 레포 Settings → Pages → Source를 **GitHub Actions**로 골라야 합니다.
