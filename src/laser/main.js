@@ -5,8 +5,16 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { LaserKit, rng } from './ply.js';
-import { christmasKit as kit } from './christmasKit.js';
-import { nightTexture, snowflakeTexture } from '../room/textures.js';
+import { christmasKit } from './christmasKit.js';
+import { christmasFx } from './christmasFx.js';
+import { greenhouseKit } from './greenhouseKit.js';
+import { greenhouseFx } from './greenhouseFx.js';
+
+// <body data-kit="..."> 로 어떤 키트를 띄울지 고릅니다
+const KITS = { christmas: [christmasKit, christmasFx], greenhouse: [greenhouseKit, greenhouseFx] };
+const [kit, makeFx] = KITS[document.body.dataset.kit] ?? KITS.christmas;
+const TEXT = { idle: '통통 튀는 부품을 판에서 떼어 방 안 자리에 놓아 보세요', done: '완성!', ...kit.text };
+const FIN = { sun: 0.7, hemi: 0.4, bloom: 0.5, sunColor: null, ...kit.finale };
 
 // ── 렌더러 / 씬 ──────────────────────────────────────────────
 const stage = document.getElementById('stage');
@@ -19,8 +27,8 @@ renderer.toneMappingExposure = 1.0;
 stage.appendChild(renderer.domElement);
 const canvas = renderer.domElement;
 
-const DAY = new THREE.Color('#3a2a1e');
-const NIGHT = new THREE.Color('#1a120c');
+const DAY = new THREE.Color(kit.bg?.[0] ?? '#3a2a1e');
+const NIGHT = new THREE.Color(kit.bg?.[1] ?? '#1a120c');
 const scene = new THREE.Scene();
 scene.background = DAY.clone();
 scene.fog = new THREE.Fog(DAY.clone(), 16, 34);
@@ -46,15 +54,16 @@ sun.shadow.radius = 5;
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.02;
 scene.add(sun);
-const fireLight = new THREE.PointLight('#ff8a3a', 0, 3.5, 1.6);
-fireLight.position.fromArray(kit.glow.fire);
-scene.add(fireLight);
-const treeLight = new THREE.PointLight('#ffc070', 0, 3.5, 1.6);
-treeLight.position.fromArray(kit.glow.tree);
-scene.add(treeLight);
-const roomLight = new THREE.PointLight('#ffd6a0', 0, 5, 1.5);
-roomLight.position.fromArray(kit.glow.room);
-scene.add(roomLight);
+const SUN_DAY = sun.color.clone();
+const SUN_END = new THREE.Color(FIN.sunColor ?? SUN_DAY);
+// 완성되면 켜지는 불빛들 (벽난로, 트리, 꼬마전구 ...)
+const glowLights = (kit.lights ?? []).map((l) => {
+  const light = new THREE.PointLight(l.color, 0, l.distance ?? 3.5, l.decay ?? 1.6);
+  light.position.fromArray(l.pos);
+  light.userData = l;
+  scene.add(light);
+  return light;
+});
 
 // ── 나무 작업대 ──────────────────────────────────────────────
 function deskTexture() {
@@ -136,51 +145,6 @@ const fairyMats = [];
   }
 }
 
-// ── 창밖 밤하늘 + 눈 ─────────────────────────────────────────
-const nightMat = new THREE.MeshBasicMaterial({ map: nightTexture() });
-const snowMat = new THREE.PointsMaterial({ size: 0.03, map: snowflakeTexture(), transparent: true, opacity: 0, depthWrite: false });
-const snowSystems = [];
-for (const w of kit.windows) {
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(w.size[0], w.size[1]), nightMat);
-  plane.position.fromArray(w.center);
-  if (w.normal === 'x') plane.rotation.y = Math.PI / 2;
-  plane.visible = false;
-  scene.add(plane);
-  const N = 120, pos = new Float32Array(N * 3);
-  const [cx, cy, cz] = w.center;
-  const box = w.normal === 'z'
-    ? { x: [cx - w.size[0] / 2, cx + w.size[0] / 2], y: [cy - w.size[1] / 2, cy + w.size[1] / 2], z: [cz + 0.02, cz + 0.1] }
-    : { x: [cx + 0.02, cx + 0.1], y: [cy - w.size[1] / 2, cy + w.size[1] / 2], z: [cz - w.size[0] / 2, cz + w.size[0] / 2] };
-  for (let i = 0; i < N; i++) {
-    pos[i * 3] = box.x[0] + Math.random() * (box.x[1] - box.x[0]);
-    pos[i * 3 + 1] = box.y[0] + Math.random() * (box.y[1] - box.y[0]);
-    pos[i * 3 + 2] = box.z[0] + Math.random() * (box.z[1] - box.z[0]);
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const pts = new THREE.Points(geo, snowMat);
-  scene.add(pts);
-  snowSystems.push({ plane, geo, box, N });
-}
-
-// ── 벽난로 불꽃 ──────────────────────────────────────────────
-function flameTexture() {
-  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
-  const g = c.getContext('2d');
-  const grd = g.createRadialGradient(64, 96, 4, 64, 80, 60);
-  grd.addColorStop(0, 'rgba(255,240,170,1)'); grd.addColorStop(0.35, 'rgba(255,170,60,0.9)'); grd.addColorStop(1, 'rgba(255,90,20,0)');
-  g.fillStyle = grd; g.beginPath(); g.moveTo(20, 120); g.quadraticCurveTo(30, 40, 64, 6); g.quadraticCurveTo(98, 40, 108, 120); g.fill();
-  return new THREE.CanvasTexture(c);
-}
-const flameMat = new THREE.MeshBasicMaterial({ map: flameTexture(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, color: '#ffffff' });
-const flames = [];
-for (const [dx, s] of [[-0.09, 0.8], [0.0, 1.0], [0.09, 0.75]]) {
-  const f = new THREE.Mesh(new THREE.PlaneGeometry(0.22 * s, 0.3 * s), flameMat);
-  f.position.set(kit.glow.fire[0] + dx, kit.glow.fire[1] - 0.04 + 0.15 * s * 0.5 - 0.03, kit.glow.fire[2] - 0.05);
-  f.userData.base = f.position.y; f.userData.s = s; f.userData.ph = dx * 30;
-  scene.add(f); flames.push(f);
-}
-
 // ── 후처리 ───────────────────────────────────────────────────
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
@@ -189,7 +153,7 @@ composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 // ── 자동 카메라 ──────────────────────────────────────────────
-const ROOM_BOX = new THREE.Box3(new THREE.Vector3(-1.6, 0, -1.2), new THREE.Vector3(1.6, 2.2, 1.2));
+const ROOM_BOX = new THREE.Box3(new THREE.Vector3(...(kit.roomBox?.[0] ?? [-1.6, 0, -1.2])), new THREE.Vector3(...(kit.roomBox?.[1] ?? [1.6, 2.2, 1.2])));
 const KIT_BOX = ROOM_BOX.clone().union(model.sheetBox);
 const VIEW_DIR = new THREE.Vector3(0.42, 0.7, 1).normalize();
 const autoCam = { on: true };
@@ -243,7 +207,7 @@ const ui = {
   spin: $('spin'), netName: $('net-name'), now: $('now'),
 };
 ui.netName.textContent = `${kit.code} · 부품 ${kit.parts.length}개 · 합판 ${model.sheetBoxes.length}장`;
-const IDLE_MSG = '통통 튀는 부품을 판에서 떼어 방 안 자리에 놓아 보세요';
+const IDLE_MSG = TEXT.idle;
 let msgTimer = 0;
 function say(text, warn = false, hold = 0) {
   ui.now.textContent = text;
@@ -257,7 +221,7 @@ function syncUI() {
   ui.scrub.value = String(Math.round(k * 1000));
   ui.readout.textContent = `${Math.round(k * 100)}%`;
   const label = model.activeLabel(state.time);
-  say(label ? `지금 끼우는 부품 · ${label}` : state.time >= model.lastEnd ? '완성! 메리 크리스마스' : '합판에서 부품을 떼어 내는 중');
+  say(label ? `지금 끼우는 부품 · ${label}` : state.time >= model.lastEnd ? TEXT.done : '합판에서 부품을 떼어 내는 중');
 }
 function setMode(mode) {
   state.mode = mode;
@@ -399,7 +363,7 @@ function dropHold(cancel = false) {
     tweenPieces(part, model.pieceEnds(part), 0.3, () => {
       part.placed = true;
       syncUI();
-      if (model.placedCount === model.parts.length) { state.finishedAt = elapsed; say('완성! 메리 크리스마스'); }
+      if (model.placedCount === model.parts.length) { state.finishedAt = elapsed; say(TEXT.done); }
       else say(`딸깍! '${part.p.label}' 완성`, false, 1.6);
     });
   } else {
@@ -448,8 +412,19 @@ function resize() {
 }
 new ResizeObserver(resize).observe(stage);
 
-const chairPart = model.parts.find((p) => p.p.id === 'chair');
-const chairFrame = kit.frames.chair;
+// 키트별 완성 연출
+const settled = (part) => (state.mode === 'auto' ? state.time >= part.start + part.duration : part.placed && !busy(part));
+const _R = new THREE.Quaternion();
+/** 부품을 pivot을 지나는 axis 축으로 ang만큼 기울여 둠 (흔들의자, 식물 흔들림) */
+function swayPart(part, pivot, axis, ang) {
+  _R.setFromAxisAngle(axis, ang);
+  for (const e of model.pieceEnds(part)) {
+    e.piece.position.copy(e.pos.sub(pivot).applyQuaternion(_R).add(pivot));
+    e.piece.quaternion.copy(_R).multiply(e.q);
+  }
+}
+const fx = makeFx({ scene, kit, model, settled, swayPart, sun, hemi, renderer });
+
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05);
@@ -480,50 +455,22 @@ renderer.setAnimationLoop(() => {
     }
     for (const [part, g] of ghosts) if (elapsed > g.until && (!hold || hold.part !== part)) removeGhost(part);
     ghostMat.opacity = 0.22 + 0.12 * Math.sin(elapsed * 5);
-    if (msgTimer && elapsed > msgTimer) say(state.finishedAt != null ? '완성! 메리 크리스마스' : IDLE_MSG);
+    if (msgTimer && elapsed > msgTimer) say(state.finishedAt != null ? TEXT.done : IDLE_MSG);
   }
 
   // 완성 연출
   const g = glowAmount();
   const ge = g * g * (3 - 2 * g);
-  sun.intensity = THREE.MathUtils.lerp(2.2, 0.7, ge);
-  hemi.intensity = THREE.MathUtils.lerp(1.05, 0.4, ge);
   scene.background.lerpColors(DAY, NIGHT, ge);
   scene.fog.color.copy(scene.background);
+  sun.intensity = THREE.MathUtils.lerp(2.2, FIN.sun, ge);
+  sun.color.lerpColors(SUN_DAY, SUN_END, ge);
+  hemi.intensity = THREE.MathUtils.lerp(1.05, FIN.hemi, ge);
   const flick = 0.85 + 0.15 * Math.sin(elapsed * 13) * Math.sin(elapsed * 7.3);
-  fireLight.intensity = 2.0 * ge * flick;
-  treeLight.intensity = 1.8 * ge;
-  roomLight.intensity = 1.3 * ge;
-  bloom.strength = 0.25 + 0.5 * ge;
-  flameMat.opacity = 0.7 * ge;
-  for (const f of flames) {
-    f.scale.y = 1 + 0.15 * Math.sin(elapsed * 9 + f.userData.ph);
-    f.position.y = f.userData.base + 0.01 * Math.sin(elapsed * 11 + f.userData.ph);
-  }
+  for (const l of glowLights) l.intensity = l.userData.intensity * ge * (l.userData.flicker ? flick : 1);
+  bloom.strength = 0.25 + FIN.bloom * ge;
   for (const m of fairyMats) m.emissiveIntensity = (0.9 + 0.6 * ge) * (0.7 + 0.3 * Math.sin(elapsed * 2.2 + m.userData.phase));
-  for (const s of snowSystems) s.plane.visible = ge > 0.01 || model.parts.every((p) => p.placed);
-  snowMat.opacity = 0.9 * ge;
-  if (ge > 0) {
-    for (const s of snowSystems) {
-      const p = s.geo.attributes.position.array;
-      for (let i = 0; i < s.N; i++) {
-        p[i * 3 + 1] -= dt * (0.1 + (i % 7) * 0.02);
-        if (p[i * 3 + 1] < s.box.y[0]) p[i * 3 + 1] = s.box.y[1];
-      }
-      s.geo.attributes.position.needsUpdate = true;
-    }
-  }
-  // 완성 후 흔들의자가 살랑살랑
-  if (chairPart && ge > 0 && (state.mode === 'auto' ? state.time >= model.lastEnd : chairPart.placed) && !busy(chairPart)) {
-    const ang = Math.sin(elapsed * 1.6) * 0.07 * ge;
-    const pivot = new THREE.Vector3().fromArray(chairFrame.pos);
-    const axis = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), (chairFrame.rotY * Math.PI) / 180);
-    const R = new THREE.Quaternion().setFromAxisAngle(axis, ang);
-    for (const e of model.pieceEnds(chairPart)) {
-      e.piece.position.copy(e.pos.clone().sub(pivot).applyQuaternion(R).add(pivot));
-      e.piece.quaternion.copy(R).multiply(e.q);
-    }
-  }
+  fx.update(dt, ge, elapsed);
 
   if (autoCam.on) placeCamera(false, dt);
   controls.update();
