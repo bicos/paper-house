@@ -8,6 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         laser: resolve(__dirname, 'index.html'),
+        greenhouse: resolve(__dirname, 'greenhouse.html'),
         room: resolve(__dirname, 'room.html'),
         cube: resolve(__dirname, 'cube.html'),
       },

@@ -313,11 +313,15 @@ export const christmasKit = {
     chair: { pos: [0.85, T, 0.25], rotY: -125 },
     table: { pos: [-0.12, 2 * T, 0.42] },
   },
+  text: { idle: '통통 튀는 부품을 판에서 떼어 방 안 자리에 놓아 보세요', done: '완성! 메리 크리스마스' },
   glow: {
     fire: [MANTEL[0], T + 0.15, WALL_FACE_Z + 0.12],
-    tree: [-1.0, T + 0.9, -0.3],
-    room: [0.2, T + 1.8, 0.4],
   },
+  lights: [
+    { pos: [MANTEL[0], T + 0.15, WALL_FACE_Z + 0.12], color: '#ff8a3a', intensity: 2.0, distance: 3.5, flicker: true },
+    { pos: [-1.0, T + 0.9, -0.3], color: '#ffc070', intensity: 1.8, distance: 3.5 },
+    { pos: [0.2, T + 1.8, 0.4], color: '#ffd6a0', intensity: 1.3, distance: 5, decay: 1.5 },
+  ],
   windows: [
     // 창밖 밤하늘과 눈: 벽 바깥쪽에 둠
     { center: [-FW / 2 + BW.x + BW.w / 2, T + BW.y + BW.h / 2, -FD / 2 - 0.12], size: [BW.w + 0.2, BW.h + 0.2], normal: 'z' },
