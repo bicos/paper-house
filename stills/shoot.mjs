@@ -29,7 +29,7 @@ if (job === 'catalog') {
     if (id === 'house') { await p.evaluate(() => window.kit.finish(19)); await wait(p, 9000); await shot(p, `${job}-1b-upstairs`); await p.evaluate(() => window.kit.setMode('manual')); }
     await p.evaluate((n) => window.kit.finish(n), id === 'house' ? 9 : 7); await wait(p, 9000); await shot(p, `${job}-1-half`);
     if (mode === 'phone') { await p.evaluate(() => document.getElementById('hint').click()); await wait(p, 1500); await shot(p, `${job}-2-hint`); }
-    await p.evaluate(() => window.kit.finish()); await wait(p, 22000); await shot(p, `${job}-3-done`);
+    await p.evaluate(() => window.kit.finish()); await p.waitForFunction(() => window.kit.glow() >= 1, null, { timeout: 90000 }); await wait(p, 9000); await shot(p, `${job}-3-done`);
     console.log(JSON.stringify(await p.evaluate(() => ({ ...window.kit.info() }))));
   } else {
     // 진짜 손가락처럼 끌어서 16개 전부 끼우기
@@ -50,7 +50,7 @@ if (job === 'catalog') {
           await send('d', x0, y0);
           for (let i = 1; i <= N; i++) { await send('m', x0 + ((x1 - x0) * i) / N, y0 + ((y1 - y0) * i) / N); await wait(p, 90); }
           if (part === ids[3] && tries === 0) await shot(p, `${job}-drag`);
-          await wait(p, 900); await send('u', x1, y1); await wait(p, 1200);
+          await wait(p, 1100); await send('u', x1, y1); await p.waitForFunction((k) => window.kit.kit.part(k).placed || /가까이/.test(document.getElementById('now').textContent), part, { timeout: 9000 }).catch(() => {});
           const done = await p.evaluate((k) => window.kit.kit.part(k).placed, part);
           console.log(touch ? 'touch' : 'mouse', part, done ? 'placed' : `miss (${JSON.stringify(w)} msg ${await p.textContent('#now')})`);
           if (done) break;
