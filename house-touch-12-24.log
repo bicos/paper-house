@@ -1,0 +1,15 @@
+touch left-2 placed
+touch right-2 placed
+touch mid-2 placed
+shot house-touch-12-24-drag
+touch bed placed
+touch wardrobe placed
+touch tub placed
+touch wash placed
+touch roof-left placed
+touch roof-right placed
+touch chimney placed
+touch garden placed
+touch cat placed
+RESULT house-touch-12-24 12/12 완성! 방마다 불이 켜졌어요
+shot house-touch-12-24-end
