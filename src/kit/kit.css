@@ -1,0 +1,86 @@
+/* 조립 화면: 가운데는 전부 3D, 위에 이름, 아래에 도구 한 장 */
+:root {
+  --ink: #3a2a1e; --soft: #7a6553; --card: #fffaf1; --line: #e2d3bd; --red: #b8402f; --green: #37704a;
+  --title: 'Jua', 'Apple SD Gothic Neo', sans-serif;
+  --body: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { font: 15px/1.45 var(--body); color: var(--ink); -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+.app { position: relative; height: 100vh; height: 100dvh; overflow: hidden; }
+.stage { position: absolute; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.stage canvas.can-grab { cursor: grab; }
+.stage canvas.grabbing { cursor: grabbing; }
+
+.top { position: absolute; top: max(12px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right)); display: flex; align-items: flex-start; gap: 12px; pointer-events: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.back, .recenter {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px 0 9px;
+  border: 1px solid var(--line); border-radius: 22px; background: var(--card); color: var(--ink); font: 600 14px/1 var(--body); text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.recenter { position: absolute; right: max(14px, env(safe-area-inset-right)); top: calc(max(12px, env(safe-area-inset-top)) + 58px); gap: 6px; padding: 0 14px 0 11px; }
+.title { min-width: 0; padding-top: 1px; }
+.title h1 { margin: 0; font: 400 21px/1.15 var(--title); color: var(--ink); }
+.title p { margin: 3px 0 0; font-size: 14px; line-height: 1.35; color: var(--ink); text-wrap: pretty; }
+.title p.warn { color: #a03322; font-weight: 600; }
+.title h1, .title p { text-shadow: 0 0 6px rgba(255, 250, 240, 0.9), 0 0 2px rgba(255, 250, 240, 0.9); }
+
+.title h1, .title p { transition: color 0.8s; }
+.night .title :is(h1, p) { color: #fff6e6; text-shadow: 0 1px 6px rgba(20, 10, 6, 0.7); }
+
+.bar {
+  position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  width: min(760px, calc(100% - 24px)); display: flex; align-items: center; gap: 8px 16px; padding: 8px 10px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(70, 42, 18, 0.18);
+}
+.bar button, .more a {
+  min-height: 44px; padding: 0 13px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font: 600 14px/1 var(--body); cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+}
+.bar button:active, .more a:active { background: #f1e4cf; }
+.bar button[aria-pressed='true'] { background: #f1e4cf; }
+#hint { background: var(--red); color: #fff; }
+.done #reset { background: var(--red); color: #fff; }
+.more { display: flex; gap: 6px; }
+.more a { border: 1px solid var(--line); }
+@media (hover: hover) { .bar button:hover, .more a:hover { background: #f1e4cf; } #hint:hover, .done #reset:hover { background: #a23527; } }
+:is(button, a, input):focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.pager { display: flex; align-items: center; gap: 2px; }
+.pager button { width: 44px; padding: 0; }
+.pager p { margin: 0; min-width: 92px; text-align: center; line-height: 1.2; font-size: 12px; color: var(--soft); }
+.pager b { display: block; font: 400 17px/1.15 var(--title); color: var(--ink); }
+.pager span { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.progress { flex: 1; min-width: 70px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.progress > i { flex: 1; height: 8px; border-radius: 4px; background: #eadcc6; overflow: hidden; }
+.progress i i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--green); transition: width 0.3s; }
+.play { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.play input { flex: 1; min-width: 60px; height: 32px; accent-color: var(--green); }
+.tools { display: flex; gap: 4px; }
+
+.load { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; pointer-events: none; }
+.load i { display: block; width: 180px; height: 8px; border-radius: 4px; background: rgba(90, 60, 30, 0.18); overflow: hidden; }
+.load i i { width: 0; background: var(--green); }
+.load p { margin: 0; padding: 0 24px; text-align: center; }
+
+@media (max-width: 640px) {
+  .back span { display: none; }
+  .back { width: 44px; padding: 0; justify-content: center; }
+  .recenter span { display: none; }
+  .recenter { width: 44px; padding: 0; justify-content: center; }
+  .bar { flex-wrap: wrap; justify-content: space-between; border-radius: 16px; padding: 6px 8px; gap: 2px 10px; }
+  .progress { max-width: 170px; padding-right: 8px; }
+  .done .progress, .play { max-width: none; flex-basis: 100%; padding: 8px 8px 4px; }
+  .tools { flex: 1 0 100%; justify-content: space-between; }
+  .tools button { flex: 1; padding: 0 6px; }
+  .more { flex: 1 0 100%; }
+  .more a { flex: 1; }
+}
+/* 가로로 눕힌 폰 */
+@media (max-height: 460px) {
+  .title h1 { font-size: 18px; }
+  .bar { padding: 3px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .progress i i { transition: none; } }

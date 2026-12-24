@@ -3,59 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>크리스마스 합판 방</title>
+  <meta name="theme-color" content="#f6ecdb">
+  <meta name="description" content="합판 부품을 판에서 떼어 끌어다 끼우는 작은 집 만들기">
+  <title>종이집 카탈로그</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap">
+  <link rel="stylesheet" href="./src/catalog/catalog.css">
 </head>
-<body data-kit="christmas">
-  <main class="app">
-    <div id="stage" class="stage" aria-label="레이저로 자른 합판 부품을 떼어 크리스마스 방을 조립하는 3D 장면. 드래그해서 돌려 볼 수 있습니다."></div>
-
-    <header class="label">
-      <p class="eyebrow" id="net-name">KIT-02</p>
-      <h1>크리스마스 합판 방</h1>
-      <p class="now" id="now" aria-live="polite">통통 튀는 부품을 판에서 떼어 방 안 자리에 놓아 보세요</p>
-      <p class="hint">빈 곳을 드래그하면 돌리기 · 휠/핀치로 확대 · <a href="./greenhouse.html">KIT-03 식물원</a> · <a href="./room.html">KIT-01 보기</a> · <a href="./cube.html">NET-01 보기</a></p>
-    </header>
-
-    <section class="bar" aria-label="조립 컨트롤">
-      <div class="seg" role="group" aria-label="모드">
-        <button id="mode-manual" type="button" aria-pressed="true">직접 조립</button>
-        <button id="mode-auto" type="button" aria-pressed="false">자동 재생</button>
-      </div>
-
-      <div id="manual-ctrls" class="group">
-        <output id="count" class="count">0 / 0</output>
-        <button id="hint" type="button">힌트</button>
-        <button id="reset" type="button">처음부터</button>
-      </div>
-
-      <div id="auto-ctrls" class="group" hidden>
-        <button id="toggle" class="primary" type="button">분해</button>
-        <button id="replay" type="button">처음부터</button>
-        <label class="scrub">
-          <span class="sr">조립 진행도</span>
-          <input id="scrub" type="range" min="0" max="1000" value="0">
-          <output id="readout">0%</output>
-        </label>
-        <label class="field">
-          <span>속도</span>
-          <select id="speed">
-            <option value="0.5">0.5×</option>
-            <option value="1" selected>1×</option>
-            <option value="2">2×</option>
-          </select>
-        </label>
-      </div>
-
-      <label class="field check">
-        <input id="spin" type="checkbox">
-        <span>자동 회전</span>
-      </label>
-    </section>
-  </main>
-  <script type="module" src="./src/laser/main.js"></script>
+<body>
+  <header>
+    <h1>종이집</h1>
+    <p>만들고 싶은 집을 고르고, 판에서 부품을 떼어 하나씩 끼워 보세요.</p>
+  </header>
+  <main id="kits"></main>
+  <script type="module" src="./src/catalog/main.js"></script>
 </body>
 </html>
