@@ -1,0 +1,16 @@
+shot catalog-phone
+phone {
+  sw: 390,
+  w: 390,
+  links: [ './christmas.html', './greenhouse.html', './house.html' ]
+}
+clicked to http://localhost:4173/christmas.html
+back to http://localhost:4173/index.html
+shot catalog-desk
+desk {
+  sw: 1360,
+  w: 1360,
+  links: [ './christmas.html', './greenhouse.html', './house.html' ]
+}
+clicked to http://localhost:4173/christmas.html
+back to http://localhost:4173/index.html
