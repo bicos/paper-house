@@ -99,10 +99,10 @@ function trayPos(s) {
   return portrait() ? new THREE.Vector3(0, 0.02, ROOM.max.z + 0.24 + s.d / 2) : new THREE.Vector3(ROOM.max.x + 0.3 + s.w / 2, 0.02, Math.max(-1.2 + s.d / 2, 0.1));
 }
 const awayPos = (s) => trayPos(s).add(portrait() ? new THREE.Vector3(5.5, 0, 0) : new THREE.Vector3(0, 0, 5.5));
-const maxW = Math.max(...kit.sheets.map((s) => s.w)), maxD = Math.max(...kit.sheets.map((s) => s.d));
-const trayBox = () => (portrait()
-  ? new THREE.Box3(new THREE.Vector3(-maxW / 2, 0, ROOM.max.z + 0.24), new THREE.Vector3(maxW / 2, 0.1, ROOM.max.z + 0.24 + maxD))
-  : new THREE.Box3(new THREE.Vector3(ROOM.max.x + 0.3, 0, -1.2), new THREE.Vector3(ROOM.max.x + 0.3 + maxW, 0.1, 1.3)));
+const trayBox = (w, d) => (portrait()
+  ? new THREE.Box3(new THREE.Vector3(-w / 2, 0, ROOM.max.z + 0.24), new THREE.Vector3(w / 2, 0.1, ROOM.max.z + 0.24 + d))
+  : new THREE.Box3(new THREE.Vector3(ROOM.max.x + 0.3, 0, -1.2), new THREE.Vector3(ROOM.max.x + 0.3 + w, 0.1, Math.max(-1.2 + d, 0.1 + d / 2))));
+const bigTray = () => trayBox(Math.max(...kit.sheets.map((s) => s.w)), Math.max(...kit.sheets.map((s) => s.d)));
 
 function moveSheets(dt, snap) {
   kit.sheets.forEach((s) => {
@@ -152,10 +152,18 @@ function fit(boxes, dir) {
   }
   return { target, pos: target.clone().addScaledVector(f, dist) };
 }
-let poseWork, poseDone;
+let poseWork, poseDone, workKey = '';
+/** 지금 높이까지 지은 집과 지금 판이 화면에 차게. 아직 없는 위층 자리는 비워 두지 않음 */
+function fitWork(force) {
+  const s = kit.sheets[state.sheet], top = Math.max(0.9, ...kit.parts.filter((p) => p.placed || p.sheet === s || (state.mode === 'auto' && state.time > p.start)).map((p) => p.box.max.y)), key = `${s.i} ${top.toFixed(1)}`;
+  if (!force && (key === workKey || held)) return;
+  workKey = key;
+  const room = ROOM.clone(); room.max.y = Math.min(ROOM.max.y, top + 0.15);
+  poseWork = fit([room, trayBox(s.w, s.d)], new THREE.Vector3(...VIEW.work[portrait() ? 0 : 1]));
+}
 function computePoses() {
   const i = portrait() ? 0 : 1;
-  poseWork = fit([ROOM, trayBox()], new THREE.Vector3(...VIEW.work[i]));
+  fitWork(true);
   poseDone = fit([kit.box], new THREE.Vector3(...VIEW.done[i]));
 }
 const cP = new THREE.Vector3(), cT = new THREE.Vector3();
@@ -365,7 +373,7 @@ function resize() {
   camera.fov = portrait() ? 38 : 30;
   camera.updateProjectionMatrix();
   computePoses();
-  const all = ROOM.clone().union(trayBox()), sp = all.getBoundingSphere(new THREE.Sphere()), sc = sun.shadow.camera;
+  const all = ROOM.clone().union(bigTray()), sp = all.getBoundingSphere(new THREE.Sphere()), sc = sun.shadow.camera;
   sun.target.position.copy(sp.center); sun.position.copy(sp.center).add(new THREE.Vector3(4.2, 7.2, 5));
   Object.assign(sc, { left: -sp.radius, right: sp.radius, top: sp.radius, bottom: -sp.radius }); sc.updateProjectionMatrix();
   moveSheets(0, false); touchShadow(4);
@@ -422,6 +430,7 @@ function frame() {
   bloom.strength = lerp(0.06, theme.finale.bloom, ge);
   fx.update(dt, ge, elapsed);
   if (ge > 0) touchShadow(1);
+  if (state.finishedAt == null) fitWork();
   if (autoCam.on) placeCamera(false, dt);
   controls.update();
   if (dirty > 0) { renderer.shadowMap.needsUpdate = true; dirty--; }
@@ -436,7 +445,7 @@ renderer.setAnimationLoop(frame);
 // 콘솔과 자동 점검용
 window.kit = {
   kit, state, camera, controls, setMode, showSheet, toScreen, recenter,
-  info: () => renderer.info.render,
+  info: () => renderer.info.render, glow: glowAmount,
   where(id) { const p = kit.part(id), q = p.pieces.reduce((a, b) => (b.mesh.geometry.boundingSphere.radius > a.mesh.geometry.boundingSphere.radius ? b : a)); return { grab: toScreen(q.mesh.position), center: toScreen(kit.startCenter(p)), end: toScreen(p.endCenter), sheet: p.sheet.i, ready: kit.isReady(p), placed: p.placed }; },
   finish(n = kit.parts.length) { clearGhosts(); for (const p of kit.parts.slice(0, n)) p.placed = true; if (n >= kit.parts.length) state.finishedAt = elapsed; nextSheet(); say(n >= kit.parts.length ? theme.text.done : idle()); syncUI(); touchShadow(6); },
 };

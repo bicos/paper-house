@@ -31,7 +31,7 @@ function fx({ scene, kit, settled, sway }) {
   const flies = points(scene, new Array(N * 3).fill(0), { size: 0.08, color: '#f4ff9a' });
   // ── 굴뚝 연기 ──
   const chimney = kit.part('chimney'), pots = chimney.pieces[chimney.pieces.length - 1].endPos, map = smokeTexture();
-  const puffs = Array.from({ length: 9 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, opacity: 0, depthWrite: false, color: '#ffe9d6' })); s.visible = false; s.userData = { k: i / 9, x: (i % 2 ? 1 : -1) * 0.06 }; scene.add(s); return s; });
+  const puffs = Array.from({ length: 16 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, opacity: 0, depthWrite: false, color: '#ffe9d6' })); s.visible = false; s.userData = { k: i / 16, x: (i % 2 ? 1 : -1) * 0.06 }; scene.add(s); return s; });
   // ── 스탠드 갓이 은은하게 ──
   const lamp = points(scene, [-1.26, 0.53, 0.08], { size: 0.62, color: '#ffb45c' });
 
@@ -51,7 +51,7 @@ function fx({ scene, kit, settled, sway }) {
       for (const s of puffs) {
         const u = s.userData; u.k = (u.k + dt * 0.13) % 1;
         s.position.set(pots.x + u.x + Math.sin(u.k * 5 + u.x * 40) * 0.07 + u.k * 0.3, pots.y + 0.07 + u.k * 0.95, pots.z);
-        s.scale.setScalar(0.13 + u.k * 0.42); s.material.opacity = ge * 0.9 * Math.min(1, u.k * 6) * (1 - u.k);
+        s.scale.setScalar(0.17 + u.k * 0.5); s.material.opacity = ge * 0.7 * Math.min(1, u.k * 6) * (1 - u.k);
       }
       if (settled(chimney)) { q.setFromAxisAngle(Y, Math.sin(t * 0.5) * 0.7 * ge); vane.mesh.quaternion.copy(q).multiply(vane.endQuat); }
       if (settled(cat)) sway(cat, catFoot, Z, Math.sin(t * 1.6) * 0.045 * ge);
