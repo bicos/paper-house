@@ -1,0 +1,15 @@
+mouse left-2 placed
+mouse right-2 placed
+mouse mid-2 placed
+shot house-mouse-12-24-drag
+mouse bed placed
+mouse wardrobe placed
+mouse tub placed
+mouse wash placed
+mouse roof-left placed
+mouse roof-right placed
+mouse chimney placed
+mouse garden miss ({"grab":[1094.5780585985246,636.9252055861216],"center":[1028.0608611630294,630.6355664184174],"end":[458.3451048753465,594.654101061394],"sheet":15,"ready":true,"placed":false} msg 울타리와 나무 · 반투명한 자리로 가져가세요)
+mouse cat placed
+RESULT house-mouse-12-24 12/12 완성! 방마다 불이 켜졌어요
+shot house-mouse-12-24-end
