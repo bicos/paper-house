@@ -1,0 +1,53 @@
+touch floor miss ({"grab":[183.33134444429146,485.2706437697367],"center":[183.35759131555966,487.05908701008804],"end":[224.10677758371463,321.8828092388376],"sheet":0,"ready":true,"placed":false} msg 타일 바닥 · 반투명한 자리로 가져가세요)
+touch wall-back miss ({"grab":[181.62254299939366,492.4356433080624],"center":[181.64865023749846,493.9733532271733],"end":[241.20339913381844,197.05013875748855],"sheet":1,"ready":true,"placed":false} msg 박공 유리벽 · 반투명한 자리로 가져가세요)
+touch wall-left miss ({"grab":[187.59436696461376,462.9011345110604],"center":[187.59614902057362,463.0978449874587],"end":[111.26586493459799,264.0930293903681],"sheet":2,"ready":true,"placed":false} msg 옆 유리벽 · 반투명한 자리로 가져가세요)
+shot greenhouse-touch-drag
+touch roof miss ({"grab":[187.12115431719388,471.429085823572],"center":[187.1249293791943,471.81667834186186],"end":[161.04705350046052,195.1636144527913],"sheet":3,"ready":true,"placed":false} msg 유리 지붕 · 반투명한 자리로 가져가세요)
+touch stones miss ({"grab":[175.01308346937927,494.1893455020482],"center":[156.97180405371543,493.09495624463665],"end":[247.1503477738574,339.3400186444297],"sheet":4,"ready":true,"placed":false} msg 징검돌 · 반투명한 자리로 가져가세요)
+touch pot-bench miss ({"grab":[241.64871369396158,433.67545285477746],"center":[178.02132386725148,452.8489073981426],"end":[297.33002553535243,260.4272273876212],"sheet":4,"ready":true,"placed":false} msg 작업대 · 반투명한 자리로 가져가세요)
+touch pot-bench placed
+touch pots miss ({"grab":[180.23231629522957,407.6034166819531],"center":[194.78430996950274,427.1680139785009],"end":[302.46562271026283,208.71587110212928],"sheet":5,"ready":true,"placed":false} msg 작은 화분 셋 · 반투명한 자리로 가져가세요)
+touch monstera miss ({"grab":[112.55826209342601,447.81230170587725],"center":[177.18373411065468,501.943883657861],"end":[157.6106442040054,202.13529459805483],"sheet":6,"ready":true,"placed":false} msg 몬스테라 · 반투명한 자리로 가져가세요)
+touch monstera placed
+touch hanger miss ({"grab":[123.99901360712316,380.4225972010133],"center":[184.9691328492176,417.7588836536805],"end":[122.39444897197262,285.48175810324324],"sheet":7,"ready":true,"placed":false} msg 걸이 화분 · 반투명한 자리로 가져가세요)
+touch hanger placed
+touch bed miss ({"grab":[125.27126393324576,465.2632281878652],"center":[200.3375263007862,437.2726954164289],"end":[189.9250121785278,294.4513297961616],"sheet":8,"ready":true,"placed":false} msg 화단 상자 · 반투명한 자리로 가져가세요)
+touch bed placed
+touch flowers miss ({"grab":[136.3940323535829,409.15405652967644],"center":[172.80013435652202,431.8750114112181],"end":[187.8441893083367,292.79691204434585],"sheet":8,"ready":true,"placed":false} msg 튤립 · 반투명한 자리로 가져가세요)
+touch flowers placed
+touch butterflies miss ({"grab":[267.4582084880945,430.5264741404953],"center":[267.0392801009926,461.39493648496],"end":[190.42287039101785,286.3759610458035],"sheet":8,"ready":true,"placed":false} msg 나비 한 쌍 · 반투명한 자리로 가져가세요)
+touch butterflies placed
+touch cactus miss ({"grab":[282.244536058279,432.0130401822806],"center":[193.6122823411054,455.84208877005676],"end":[220.5252185504336,184.7904462848098],"sheet":9,"ready":true,"placed":false} msg 선인장 · 반투명한 자리로 가져가세요)
+touch cactus placed
+touch bench miss ({"grab":[132.95956882536848,455.75858096326897],"center":[179.95334552035047,456.1438514128791],"end":[294.67767668155193,293.7302677206975],"sheet":9,"ready":true,"placed":false} msg 정원 벤치 · 반투명한 자리로 가져가세요)
+touch bench placed
+touch can miss ({"grab":[181.55443288488343,467.6187921855324],"center":[165.5030136024021,477.9912006718969],"end":[280.0473955851733,344.271540054455],"sheet":9,"ready":true,"placed":false} msg 물뿌리개 · 반투명한 자리로 가져가세요)
+touch can placed
+touch sign miss ({"grab":[127.56044992601043,399.72550871085224],"center":[127.63308089353748,399.7042659441743],"end":[125.3362394076822,327.9501262544842],"sheet":9,"ready":true,"placed":false} msg 식물원 팻말 · 반투명한 자리로 가져가세요)
+touch sign placed
+RESULT greenhouse touch 16/16 완성! 노을 지는 작은 식물원이에요
+shot greenhouse-touch-end
+mouse floor miss ({"grab":[999.4985025261566,556.1927227674012],"center":[998.9143263254464,558.9882540239088],"end":[476.3199112287765,504.840958178441],"sheet":0,"ready":true,"placed":false} msg 타일 바닥 · 반투명한 자리로 가져가세요)
+mouse floor placed
+mouse wall-back miss ({"grab":[999.4174753399114,566.4369432746843],"center":[999.3125691459759,566.9373885044679],"end":[495.2016972540451,263.415938043954],"sheet":1,"ready":true,"placed":false} msg 박공 유리벽 · 반투명한 자리로 가져가세요)
+mouse wall-back placed
+mouse wall-left miss ({"grab":[934.9530445048373,549.6869802374156],"center":[934.8442174021914,550.3158654625045],"end":[241.8892794311423,400.9248845916409],"sheet":2,"ready":true,"placed":false} msg 옆 유리벽 · 반투명한 자리로 가져가세요)
+mouse wall-left placed
+shot greenhouse-mouse-drag
+mouse roof miss ({"grab":[944.6095937838442,542.5496474047126],"center":[943.9773876263218,545.9501663111142],"end":[309.183640677096,259.2105197130514],"sheet":3,"ready":true,"placed":false} msg 유리 지붕 · 반투명한 자리로 가져가세요)
+mouse roof placed
+mouse stones miss ({"grab":[923.6467660324561,612.4699220870382],"center":[888.9481705056896,613.4117609492733],"end":[520.1586835263497,533.771240526636],"sheet":4,"ready":true,"placed":false} msg 징검돌 · 반투명한 자리로 가져가세요)
+mouse stones placed
+mouse pot-bench miss ({"grab":[1011.5457149783809,491.2181995435323],"center":[907.2077677330899,533.8966567763943],"end":[609.7604893449329,366.9328557757227],"sheet":4,"ready":true,"placed":false} msg 작업대 · 반투명한 자리로 가져가세요)
+mouse pot-bench placed
+mouse pots miss ({"grab":[910.997414176341,502.9745666944656],"center":[944.5791609540557,530.635053158789],"end":[598.6980327821043,329.2888609886745],"sheet":5,"ready":true,"placed":false} msg 작은 화분 셋 · 반투명한 자리로 가져가세요)
+mouse pots placed
+mouse monstera miss ({"grab":[793.4156233526166,501.14716149429665],"center":[928.525676099507,577.119920547648],"end":[339.1512285848436,357.50909167262535],"sheet":6,"ready":true,"placed":false} msg 몬스테라 · 반투명한 자리로 가져가세요)
+mouse monstera placed
+mouse hanger miss ({"grab":[809.1733315319566,489.2279258746312],"center":[931.1578191026105,541.4903285200573],"end":[262.4224719047095,451.22602452310053],"sheet":7,"ready":true,"placed":false} msg 걸이 화분 · 반투명한 자리로 가져가세요)
+mouse hanger placed
+mouse bed miss ({"grab":[831.4234583766068,613.3056734448791],"center":[967.3596813174364,566.6440404018208],"end":[398.3732473094591,522.3436036179991],"sheet":8,"ready":true,"placed":false} msg 화단 상자 · 반투명한 자리로 가져가세요)
+mouse bed placed
+mouse flowers miss ({"grab":[840.2067630352178,535.7138646840056],"center":[915.5851547337596,563.1870126301566],"end":[390.1167652275589,501.84228911930666],"sheet":8,"ready":true,"placed":false} msg 튤립 · 반투명한 자리로 가져가세요)
+mouse flowers placed
+mouse butterflies miss ({"grab":[1101.2198795227475,557.7856525406263],"center":[1118.0783265332432,597.6546989333209],"end":[384.2277700380491,424.81721428117544],"sheet":8,"ready":true,"placed":false} msg 나비 한 쌍 · 반투명한 자리로 가져가세요)
