@@ -1,0 +1,29 @@
+name: Stills (on request)
+# claude/kit-stills 브랜치에 일부러 push할 때만 돕니다. 실패 메일이 가지 않게 언제나 성공으로 끝냅니다.
+on:
+  push:
+    branches: [claude/kit-stills]
+permissions:
+  contents: read
+concurrency:
+  group: stills
+  cancel-in-progress: true
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(github.event.head_commit.message && '["catalog","christmas-phone","christmas-desk","greenhouse-phone","greenhouse-desk","christmas-play","greenhouse-play"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci && npm run build
+      - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+      - run: (npx vite preview --port 4173 &) ; sleep 3; mkdir -p out; timeout 600 node stills/shoot.mjs ${{ matrix.job }} 2>&1 | tee out/${{ matrix.job }}.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.job }}", path: out, retention-days: 3 }
