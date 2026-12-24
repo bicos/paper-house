@@ -1,0 +1,19 @@
+touch floor placed
+touch wall-back placed
+touch wall-left placed
+shot christmas-touch-drag
+touch rug placed
+touch mantel placed
+touch stockings placed
+touch wreath placed
+touch frame placed
+touch cabinet placed
+touch gifts-top placed
+touch bookshelf placed
+touch tree placed
+touch gifts-tree placed
+touch table placed
+touch candle placed
+touch chair placed
+RESULT christmas-touch 16/16 완성! 메리 크리스마스
+shot christmas-touch-end
