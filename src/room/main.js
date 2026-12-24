@@ -6,7 +6,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { KitAssembly } from './assembly.js';
 import { christmasRoom as kit } from './christmasRoom.js';
-import { cuttingMatTexture, paperTexture } from '../cube/paperTextures.js';
+import { cuttingMatTexture, paperTexture } from './paperTextures.js';
 import { floorTexture, plyTexture, rugTexture, checkTexture, printTexture, nightTexture, snowflakeTexture } from './textures.js';
 
 // ── 렌더러 / 씬 ──────────────────────────────────────────────
