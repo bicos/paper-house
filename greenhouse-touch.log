@@ -1,0 +1,19 @@
+touch floor placed
+touch wall-back placed
+touch wall-left placed
+shot greenhouse-touch-drag
+touch roof placed
+touch stones placed
+touch pot-bench placed
+touch pots placed
+touch monstera placed
+touch hanger placed
+touch bed placed
+touch flowers placed
+touch butterflies placed
+touch cactus placed
+touch bench placed
+touch can placed
+touch sign placed
+RESULT greenhouse-touch 16/16 완성! 노을 지는 작은 식물원이에요
+shot greenhouse-touch-end
