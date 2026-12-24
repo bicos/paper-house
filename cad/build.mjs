@@ -56,7 +56,7 @@ function assembly(sheets) {
   });
   if (sheets.length) L.push('', '  // The sheets that the pieces pop out of, laid out beside the finished kit');
   sheets.forEach((s, i) => {
-    const m = mat([-190 - s.w / 2 - (i % 2) * 300, 2, -140 + s.d / 2 + sheets.slice(0, i).filter((_, k) => k % 2 === i % 2).reduce((a, q) => a + q.d + 12, 0)], quat([-90, 0, 0]));
+    const m = mat([-190 - s.w / 2 - (i % 2) * (14 + Math.max(...sheets.filter((_, k) => k % 2 === 0).map((q) => q.w))), 2, -140 + s.d / 2 + sheets.slice(0, i).filter((_, k) => k % 2 === i % 2).reduce((a, q) => a + q.d + 12, 0)], quat([-90, 0, 0]));
     L.push(`  use sheet_${i + 1} = part("sheet_${i + 1}.part")`, `  ${placeLine(`sheet_${i + 1}_place`, m)}`, `  joint sheet_${i + 1}_joint = fixed(sheet_${i + 1}_place, sheet_${i + 1}.seat, same_way: true)`);
   });
   L.push('}', '');
