@@ -139,6 +139,19 @@ export function piece(o) {
       colors.push(`  color ${id}_back "${l.color}"`);
     }
   });
+  // 뒷면(집의 바깥쪽)에만 있는 그림
+  if (o.back) {
+    colors.push(`  color plate.bottom "${o.back.paint}"`);
+    (o.back.layers ?? []).forEach((l, i) => {
+      const s = l.s.flat(Infinity).filter(Boolean), id = `outside_${i}`;
+      if (!s.length) return;
+      L.push('', `  // ${l.note ?? 'Detail on the other side'}`, `  sketch ${id}_plan on xy {`);
+      s.forEach((e, k) => L.push(`    s${k} = ${e}`));
+      clipTo(L, l, s);
+      L.push('  }', `  ${id} = extrude(${id}_plan, ${n(l.h)}, down: true)`);
+      colors.push(`  color ${id} "${l.color}"`);
+    });
+  }
   (o.domes ?? []).forEach((d, i) => {
     d.at.forEach(([x, y, r], k) => {
       const id = `bead_${i}_${k}`, h = d.h ?? r;
