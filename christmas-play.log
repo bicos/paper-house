@@ -1,0 +1,45 @@
+touch floor miss ({"grab":[185.7369892109227,462.10118431799555],"center":[185.7531260261358,463.5266566065631],"end":[226.77731452307466,298.76784150089776],"sheet":0,"ready":true,"placed":false} msg 바닥 · 반투명한 자리로 가져가세요)
+touch wall-back miss ({"grab":[187.4421617788564,454.72280072640837],"center":[187.46013389363733,456.68613049942223],"end":[243.5675281851491,183.93227860549018],"sheet":1,"ready":true,"placed":false} msg 뒷벽 · 반투명한 자리로 가져가세요)
+touch wall-back placed
+touch wall-left miss ({"grab":[185.89298306861227,457.42586202095913],"center":[185.90825447729526,457.7519825503811],"end":[106.32711339433003,205.9073277619931],"sheet":2,"ready":true,"placed":false} msg 왼쪽 벽 · 반투명한 자리로 가져가세요)
+touch wall-left placed
+shot christmas-touch-drag
+touch rug miss ({"grab":[196.49857785312184,411.23152184547814],"center":[196.4982364013897,411.22440597866967],"end":[209.6365476891959,278.6080690846273],"sheet":3,"ready":true,"placed":false} msg 러그 · 반투명한 자리로 가져가세요)
+touch rug placed
+touch mantel miss ({"grab":[144.59116346471345,390.3264110141956],"center":[187.5507917761625,423.932671807143],"end":[243.4329645263216,164.86218691976947],"sheet":4,"ready":true,"placed":false} msg 벽난로 · 반투명한 자리로 가져가세요)
+touch mantel placed
+touch stockings miss ({"grab":[272.0012222776916,396.521732946595],"center":[278.25224877951655,414.1716050368773],"end":[243.84283874092083,165.24712597501247],"sheet":4,"ready":true,"placed":false} msg 양말 셋 · 반투명한 자리로 가져가세요)
+touch stockings placed
+touch wreath miss ({"grab":[244.4403029692885,385.9695879401411],"center":[244.29699589788737,385.95228776275343],"end":[209.2152671712861,133.99589379037673],"sheet":4,"ready":true,"placed":false} msg 리스 · 반투명한 자리로 가져가세요)
+touch wreath placed
+touch frame miss ({"grab":[126.94873934490275,454.8454749818224],"center":[127.06155923109067,454.72139302684013],"end":[114.24092384542254,130.31626989212967],"sheet":4,"ready":true,"placed":false} msg 액자 · 반투명한 자리로 가져가세요)
+touch frame placed
+touch cabinet miss ({"grab":[265.2266883751821,379.83878526811947],"center":[200.24150834945803,383.71970680656943],"end":[282.4351773924799,161.96961366843294],"sheet":5,"ready":true,"placed":false} msg 수납장 · 반투명한 자리로 가져가세요)
+touch cabinet placed
+touch gifts-top miss ({"grab":[177.9925349671807,421.17141048603344],"center":[201.82024067290797,432.2396443700517],"end":[286.8054582515562,156.16598733073207],"sheet":5,"ready":true,"placed":false} msg 수납장 위 선물 · 반투명한 자리로 가져가세요)
+touch gifts-top placed
+touch bookshelf miss ({"grab":[128.90966587042465,422.8086240299098],"center":[211.15045390441995,423.14595068908517],"end":[79.37303205828547,311.8313450833683],"sheet":6,"ready":true,"placed":false} msg 책장 · 반투명한 자리로 가져가세요)
+touch bookshelf placed
+touch tree miss ({"grab":[165.26981370781468,486.8172089296429],"center":[216.6201338099516,523.9051776342505],"end":[76.95239960069647,205.81953461789348],"sheet":7,"ready":true,"placed":false} msg 크리스마스트리 · 반투명한 자리로 가져가세요)
+touch tree placed
+touch gifts-tree miss ({"grab":[268.13222116817303,364.3270601902457],"center":[211.17219211347913,420.50670459292206],"end":[97.99347279351869,256.4883533462687],"sheet":8,"ready":true,"placed":false} msg 트리 밑 선물 · 반투명한 자리로 가져가세요)
+touch gifts-tree placed
+touch table miss ({"grab":[189.27445145171396,410.68687865922703],"center":[184.75748209830334,404.7442745795881],"end":[163.60895877631492,280.2237213986097],"sheet":8,"ready":true,"placed":false} msg 둥근 테이블 · 반투명한 자리로 가져가세요)
+touch table placed
+touch candle miss ({"grab":[149.7929111356483,465.42967871600865],"center":[227.07851876814746,435.07956907625567],"end":[160.06102368146446,278.70106475879805],"sheet":8,"ready":true,"placed":false} msg 양초와 쿠키 · 반투명한 자리로 가져가세요)
+touch candle placed
+touch chair miss ({"grab":[162.3221451919919,380.64046644413406],"center":[216.05135632530107,426.4120765296554],"end":[241.51030707343475,245.01191213378863],"sheet":9,"ready":true,"placed":false} msg 반투명한 자리에 조금 더 가까이 놓아 보세요)
+touch chair miss ({"grab":[180.03802164255637,442.34008317597244],"center":[236.40282292396688,419.90718903719915],"end":[172.1814215602982,255.60297810197562],"sheet":9,"ready":true,"placed":false} msg 흔들의자 · 반투명한 자리로 가져가세요)
+touch chair placed
+RESULT christmas touch 16/16 완성! 메리 크리스마스
+shot christmas-touch-end
+mouse floor miss ({"grab":[1014.9327020578872,534.0665035450128],"center":[1014.2704044482364,537.1335818687108],"end":[448.67589867430604,479.2871446444228],"sheet":0,"ready":true,"placed":false} msg 바닥 · 반투명한 자리로 가져가세요)
+mouse floor placed
+mouse wall-back miss ({"grab":[1014.1772015587013,534.3306185027419],"center":[1014.1051634601214,534.6640391453697],"end":[471.63010410778844,243.99404760411377],"sheet":1,"ready":true,"placed":false} msg 뒷벽 · 반투명한 자리로 가져가세요)
+mouse wall-back placed
+mouse wall-left miss ({"grab":[944.7643315269028,526.3797567720824],"center":[944.5686898212655,527.4519778722732],"end":[184.3481202275143,334.9421745135746],"sheet":2,"ready":true,"placed":false} msg 왼쪽 벽 · 반투명한 자리로 가져가세요)
+mouse wall-left placed
+shot christmas-mouse-drag
+mouse rug miss ({"grab":[888.7314906295491,513.986765884675],"center":[888.1405164538804,517.91672459891],"end":[411.1153995082757,526.4755660422529],"sheet":3,"ready":true,"placed":false} msg 러그 · 반투명한 자리로 가져가세요)
+mouse rug placed
+mouse mantel miss ({"grab":[846.9507277599268,480.55361827306564],"center":[943.0878759496248,528.7239269840799],"end":[469.04912183817896,329.6690455141165],"sheet":4,"ready":true,"placed":false} msg 벽난로 · 반투명한 자리로 가져가세요)
