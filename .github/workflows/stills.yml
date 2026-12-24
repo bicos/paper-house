@@ -4,7 +4,7 @@ on:
   push:
     branches: [claude/kit-stills]
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: stills
   cancel-in-progress: true
@@ -24,6 +24,9 @@ jobs:
       - run: npm ci && npm run build
       - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
       - run: (npx vite preview --port 4173 &) ; sleep 3; mkdir -p out; timeout 600 node stills/shoot.mjs ${{ matrix.job }} 2>&1 | tee out/${{ matrix.job }}.log || true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "${{ matrix.job }}", path: out, retention-days: 3 }
+      # 결과는 이 저장소의 임시 브랜치(stills-out/…)로. 다 보면 지웁니다.
+      - if: always()
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o && cd /tmp/o && git init -q -b "stills-out/${{ matrix.job }}" && git add -A
+          git -c user.name=stills -c user.email=stills@users.noreply.github.com commit -qm "${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD || true
