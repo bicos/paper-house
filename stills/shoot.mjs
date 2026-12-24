@@ -21,21 +21,23 @@ if (job === 'catalog') {
     await p.click('a.kit'); await ready(p); console.log('clicked to', p.url()); await p.click('.back'); await p.waitForSelector('a.kit'); console.log('back to', p.url());
   }
 } else {
-  const [id, mode] = job.split('-');
-  if (mode !== 'play') {
+  const [id, mode, from = '0', to = '99'] = job.split('-');
+  if (mode === 'phone' || mode === 'desk') {
     const p = await open(mode === 'phone' ? PHONE : DESK, `${id}.html`, mode === 'phone' ? 2 : 1);
     await ready(p); await wait(p, 5000); await shot(p, `${job}-0-start`);
     console.log(JSON.stringify(await p.evaluate(() => ({ info: { ...window.kit.info() }, sheets: window.kit.kit.sheets.length }))));
-    await p.evaluate(() => window.kit.finish(7)); await wait(p, 9000); await shot(p, `${job}-1-half`);
+    if (id === 'house') { await p.evaluate(() => window.kit.finish(19)); await wait(p, 9000); await shot(p, `${job}-1b-upstairs`); await p.evaluate(() => window.kit.setMode('manual')); }
+    await p.evaluate((n) => window.kit.finish(n), id === 'house' ? 9 : 7); await wait(p, 9000); await shot(p, `${job}-1-half`);
     if (mode === 'phone') { await p.evaluate(() => document.getElementById('hint').click()); await wait(p, 1500); await shot(p, `${job}-2-hint`); }
     await p.evaluate(() => window.kit.finish()); await wait(p, 22000); await shot(p, `${job}-3-done`);
     console.log(JSON.stringify(await p.evaluate(() => ({ ...window.kit.info() }))));
   } else {
     // 진짜 손가락처럼 끌어서 16개 전부 끼우기
-    for (const touch of [true, false]) {
+    for (const touch of [mode === 'touch']) {
       const p = await open(touch ? PHONE : DESK, `${id}.html`, 1), cdp = await p.context().newCDPSession(p);
       await ready(p); await wait(p, 1500);
-      const ids = await p.evaluate(() => window.kit.kit.parts.map((q) => q.id));
+      const ids = (await p.evaluate(() => window.kit.kit.parts.map((q) => q.id))).slice(+from, +to);
+      if (+from) await p.evaluate((n) => window.kit.finish(n), +from);
       let ok = 0;
       for (const part of ids) {
         for (let tries = 0; tries < 3; tries++) {
@@ -47,7 +49,7 @@ if (job === 'catalog') {
           const send = (type, x, y) => (touch ? cdp.send('Input.dispatchTouchEvent', { type: { d: 'touchStart', m: 'touchMove', u: 'touchEnd' }[type], touchPoints: type === 'u' ? [] : [{ x, y }] }) : type === 'd' ? p.mouse.move(x, y).then(() => p.mouse.down()) : type === 'm' ? p.mouse.move(x, y) : p.mouse.up());
           await send('d', x0, y0);
           for (let i = 1; i <= N; i++) { await send('m', x0 + ((x1 - x0) * i) / N, y0 + ((y1 - y0) * i) / N); await wait(p, 90); }
-          if (part === ids[3] && tries === 0) await shot(p, `${id}-${touch ? 'touch' : 'mouse'}-drag`);
+          if (part === ids[3] && tries === 0) await shot(p, `${job}-drag`);
           await wait(p, 900); await send('u', x1, y1); await wait(p, 1200);
           const done = await p.evaluate((k) => window.kit.kit.part(k).placed, part);
           console.log(touch ? 'touch' : 'mouse', part, done ? 'placed' : `miss (${JSON.stringify(w)} msg ${await p.textContent('#now')})`);
@@ -55,8 +57,8 @@ if (job === 'catalog') {
         }
         ok += await p.evaluate((k) => (window.kit.kit.part(k).placed ? 1 : 0), part);
       }
-      console.log(`RESULT ${id} ${touch ? 'touch' : 'mouse'} ${ok}/${ids.length}`, await p.textContent('#now'));
-      await wait(p, 6000); await shot(p, `${id}-${touch ? 'touch' : 'mouse'}-end`);
+      console.log(`RESULT ${job} ${ok}/${ids.length}`, await p.textContent('#now'));
+      await wait(p, 6000); await shot(p, `${job}-end`);
       await p.close();
     }
   }

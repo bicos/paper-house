@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: ${{ fromJSON(github.event.head_commit.message && '["catalog","christmas-phone","christmas-desk","greenhouse-phone","greenhouse-desk","christmas-play","greenhouse-play"]') }}
+        job: ${{ fromJSON(github.event.head_commit.message && '["catalog", "christmas-phone", "greenhouse-phone", "house-phone", "house-desk", "christmas-touch", "christmas-mouse", "greenhouse-touch", "greenhouse-mouse", "house-touch-0-12", "house-touch-12-24", "house-mouse-0-12", "house-mouse-12-24"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
