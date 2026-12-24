@@ -7,9 +7,10 @@ import { rng } from './ply.js';
 import { buildUI } from './ui.js';
 import christmas from './christmas.js';
 import greenhouse from './greenhouse.js';
+import house from './house.js';
 
 // <body data-kit="..."> 로 어떤 키트를 띄울지 고릅니다
-const THEMES = { christmas, greenhouse };
+const THEMES = { christmas, greenhouse, house };
 const info = KITS.find((k) => k.id === document.body.dataset.kit) ?? KITS[0];
 const theme = THEMES[info.id];
 const ui = buildUI(info, KITS);
@@ -91,7 +92,8 @@ let elapsed = 0, dirty = 3; // dirty: 그림자를 다시 그릴 프레임 수
 const touchShadow = (n = 2) => { dirty = Math.max(dirty, n); };
 
 // ── 판 자리: 넓은 화면은 방 오른쪽, 세로 화면은 방 앞 ────────
-const ROOM = new THREE.Box3(new THREE.Vector3(-1.62, 0, -1.22), new THREE.Vector3(1.62, kit.box.max.y, 1.22)).union(kit.box);
+const VIEW = { work: [[0.2, 1.25, 1], [0.12, 0.92, 1]], done: [[0.55, 0.62, 1], [0.55, 0.52, 1]], room: [[-1.62, 0, -1.22], [1.62, 1, 1.22]], ...theme.view }; // [세로 화면, 가로 화면]
+const ROOM = new THREE.Box3(...VIEW.room.map((v) => new THREE.Vector3(...v))).union(kit.box);
 const portrait = () => stage.clientWidth / stage.clientHeight < 0.95;
 function trayPos(s) {
   return portrait() ? new THREE.Vector3(0, 0.02, ROOM.max.z + 0.24 + s.d / 2) : new THREE.Vector3(ROOM.max.x + 0.3 + s.w / 2, 0.02, Math.max(-1.2 + s.d / 2, 0.1));
@@ -152,9 +154,9 @@ function fit(boxes, dir) {
 }
 let poseWork, poseDone;
 function computePoses() {
-  const p = portrait();
-  poseWork = fit([ROOM, trayBox()], new THREE.Vector3(...(p ? [0.2, 1.25, 1] : [0.12, 0.92, 1])));
-  poseDone = fit([ROOM], new THREE.Vector3(...(p ? [0.55, 0.62, 1] : [0.55, 0.52, 1])));
+  const i = portrait() ? 0 : 1;
+  poseWork = fit([ROOM, trayBox()], new THREE.Vector3(...VIEW.work[i]));
+  poseDone = fit([kit.box], new THREE.Vector3(...VIEW.done[i]));
 }
 const cP = new THREE.Vector3(), cT = new THREE.Vector3();
 function placeCamera(snap, dt = 1 / 60) {
@@ -187,7 +189,7 @@ function reset() {
   tweens.length = 0; clearGhosts(); drop(true);
   for (const p of kit.parts) p.placed = false;
   state.finishedAt = null; state.time = 0; state.sheet = 0;
-  recenter(); say(theme.text.first); touchShadow(4); syncUI();
+  recenter(); say(theme.text.first); touchShadow(4); syncUI(); firstGhost();
 }
 function recenter() { autoCam.on = true; controls.autoRotate = false; ui.spin(false); ui.recenter(false); }
 function setMode(mode) {
@@ -233,6 +235,8 @@ function showGhost(p, seconds = Infinity) {
 }
 function ghostState(e, ok) { if (e.ok !== ok) { e.ok = ok; for (const m of e.looks) m.material = ok ? ghostOk : ghostMat; } }
 function removeGhost(p) { const e = ghosts.get(p); if (e) { scene.remove(e.g); ghosts.delete(p); } }
+/** 맨 처음엔 어디에 놓는지 보이게 첫 부품 자리를 띄워 둠 */
+function firstGhost() { if (state.mode === 'manual' && kit.placedCount === 0) showGhost(kit.parts[0]); }
 function clearGhosts() { for (const p of [...ghosts.keys()]) removeGhost(p); }
 
 // ── 끌어서 끼우기 ───────────────────────────────────────────
@@ -305,7 +309,7 @@ function drop(cancel = false) {
   const { part, ok, x, y, x0, y0, t0 } = held;
   held = null;
   canvas.classList.remove('grabbing');
-  if (cancel) { removeGhost(part); return; }
+  if (cancel) { removeGhost(part); firstGhost(); return; }
   if (ok) {
     removeGhost(part);
     tweens.push({ part, from: kit.now(part), end: true, t: 0, dur: 0.28, done: () => {
@@ -318,7 +322,7 @@ function drop(cancel = false) {
   }
   tweens.push({ part, from: kit.now(part), end: false, t: 0, dur: 0.4 });
   if (Math.hypot(x - x0, y - y0) < 8 && elapsed - t0 < 0.4) { showGhost(part, 2.6); say(`${part.label} · 누른 채 반투명한 자리로 끌어 주세요`, false, 2.8); }
-  else { removeGhost(part); say('반투명한 자리에 조금 더 가까이 놓아 보세요', true, 2.4); }
+  else { removeGhost(part); firstGhost(); say('반투명한 자리에 조금 더 가까이 놓아 보세요', true, 2.4); }
 }
 const endDrag = (e) => { if (held && e.pointerId === held.id) { held.x = e.clientX || held.x; held.y = e.clientY || held.y; if (e.type === 'pointercancel') held.ok = false; drop(); } };
 canvas.addEventListener('pointerup', endDrag);
@@ -414,6 +418,7 @@ function frame() {
   hemi.intensity = lerp(1.75, theme.finale.hemi, ge);
   const flick = 0.88 + 0.12 * Math.sin(elapsed * 13) * Math.sin(elapsed * 7.3);
   for (const l of lamps) l.intensity = l.userData.intensity * ge * (l.userData.flicker ? flick : 1);
+  ui.night(ge > 0.35);
   bloom.strength = lerp(0.06, theme.finale.bloom, ge);
   fx.update(dt, ge, elapsed);
   if (ge > 0) touchShadow(1);
@@ -433,5 +438,5 @@ window.kit = {
   kit, state, camera, controls, setMode, showSheet, toScreen, recenter,
   info: () => renderer.info.render,
   where(id) { const p = kit.part(id), q = p.pieces.reduce((a, b) => (b.mesh.geometry.boundingSphere.radius > a.mesh.geometry.boundingSphere.radius ? b : a)); return { grab: toScreen(q.mesh.position), center: toScreen(kit.startCenter(p)), end: toScreen(p.endCenter), sheet: p.sheet.i, ready: kit.isReady(p), placed: p.placed }; },
-  finish(n = kit.parts.length) { for (const p of kit.parts.slice(0, n)) p.placed = true; if (n >= kit.parts.length) state.finishedAt = elapsed; nextSheet(); say(n >= kit.parts.length ? theme.text.done : idle()); syncUI(); touchShadow(6); },
+  finish(n = kit.parts.length) { clearGhosts(); for (const p of kit.parts.slice(0, n)) p.placed = true; if (n >= kit.parts.length) state.finishedAt = elapsed; nextSheet(); say(n >= kit.parts.length ? theme.text.done : idle()); syncUI(); touchShadow(6); },
 };

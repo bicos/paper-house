@@ -113,7 +113,7 @@ export default {
   bg: ['#dfe6d3', '#4b3a3f'],
   desk: [36, 40, 74],
   text: { first: '판에 있는 타일 바닥을 끌어 반투명한 자리에 놓아 보세요', done: '완성! 노을 지는 작은 식물원이에요' },
-  finale: { sun: 1.5, sunColor: '#ff9a5e', hemi: 0.75, bloom: 0.42 },
+  finale: { sun: 1.9, sunColor: '#ffa468', hemi: 1.05, bloom: 0.42 },
   lights: [
     { pos: [0, 2.05, -0.4], color: '#ffc878', intensity: 2.2, distance: 4.5 },
     { pos: [0, 2.0, 0.6], color: '#ffbf70', intensity: 2, distance: 4.5 },

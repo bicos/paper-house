@@ -46,6 +46,7 @@ export function buildUI(info, kits) {
     loading(p) { $('load').querySelector('i i').style.width = `${Math.round(p * 100)}%`; },
     failed() { $('load').innerHTML = '<p>부품을 불러오지 못했어요. 인터넷을 확인하고 새로 고쳐 주세요.</p>'; },
     ready() { $('load').remove(); },
+    night(v) { app.classList.toggle('night', v); },
     recenter(show) { $('recenter').hidden = !show; },
     spin(v) { $('spin').setAttribute('aria-pressed', v); },
     insets() { const h = app.clientHeight, b = bar.hidden ? 120 : h - bar.offsetTop; return { top: top.offsetHeight + top.offsetTop + 6, bottom: b + 8, side: Math.min(28, app.clientWidth * 0.03) }; },

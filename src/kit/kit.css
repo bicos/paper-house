@@ -29,6 +29,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .title p.warn { color: #a03322; font-weight: 600; }
 .title h1, .title p { text-shadow: 0 0 6px rgba(255, 250, 240, 0.9), 0 0 2px rgba(255, 250, 240, 0.9); }
 
+.title h1, .title p { transition: color 0.8s; }
+.night .title :is(h1, p) { color: #fff6e6; text-shadow: 0 1px 6px rgba(20, 10, 6, 0.7); }
+
 .bar {
   position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
   width: min(760px, calc(100% - 24px)); display: flex; align-items: center; gap: 8px 16px; padding: 8px 10px;

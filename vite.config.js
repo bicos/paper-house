@@ -12,6 +12,7 @@ export default defineConfig({
         catalog: page('index.html'),
         christmas: page('christmas.html'),
         greenhouse: page('greenhouse.html'),
+        house: page('house.html'),
         room: page('room.html'),
       },
     },
