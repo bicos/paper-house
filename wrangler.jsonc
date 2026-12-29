@@ -1,0 +1,12 @@
+{
+  // 종이집: 빌드한 정적 파일(dist)만 Cloudflare Worker로 올립니다. 서버 코드는 없습니다.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paper-house",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    // house.html로 들어와도 열립니다 (Cloudflare가 /house로 옮겨 줌)
+    "directory": "./dist"
+  }
+}
