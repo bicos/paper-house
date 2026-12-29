@@ -1,6 +1,6 @@
-# main에 올라오면 Cloudflare에 배포합니다. 저장소가 공개인 동안에는 예전 주소(GitHub Pages)에도 같이 올립니다.
-# 필요한 저장소 Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
-name: Deploy
+# 예전 주소(GitHub Pages)에 올립니다. 새 주소는 Cloudflare가 저장소를 직접 읽어 배포합니다(wrangler.jsonc).
+# 저장소를 비공개로 바꾸면 GitHub이 예전 주소를 내리므로 이 작업은 저절로 건너뜁니다.
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -9,62 +9,32 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: deploy
-  cancel-in-progress: false
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   build:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 20
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist
-          retention-days: 1
-      - if: ${{ !github.event.repository.private }}
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
-  cloudflare:
+  deploy:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-      - run: npx wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-  # 예전 주소. 저장소를 비공개로 바꾸면 GitHub이 이 주소를 내리므로 저절로 건너뜁니다.
-  pages:
-    needs: build
-    if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
