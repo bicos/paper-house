@@ -16,7 +16,9 @@ npm run dev      # http://localhost:5173
 npm run build    # dist/
 ```
 
-`main`에 push하면 GitHub Actions가 빌드해서 GitHub Pages에 올립니다 (`.github/workflows/deploy.yml`).
+`main`에 push하면 저장소에 연결된 Cloudflare Workers Builds가 빌드해서 Worker `paper-house`에 올립니다(빌드 `npm run build`, 배포 `npx wrangler deploy`, 설정은 `wrangler.jsonc`). 저장소가 공개인 동안에는 GitHub Actions가 예전 주소(GitHub Pages)에도 같이 올립니다(`.github/workflows/deploy.yml`).
+
+다른 브랜치에 push하면 빌드하고 두 주소에서 모든 파일이 열리는지 확인합니다(`check.yml`).
 
 ## 모델은 어떻게 만드나 (`cad/`)
 

@@ -1,0 +1,24 @@
+# main이 아닌 브랜치에 올릴 때마다 빌드하고, 새 주소와 예전 주소 양쪽 방식으로 띄워 모든 파일이 열리는지 봅니다. 배포는 하지 않습니다.
+name: Check
+
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx wrangler deploy --dry-run
+      - run: node .github/check-pages.mjs
